@@ -1,0 +1,20 @@
+ticker,date,reason
+META,2012-06-30,no revenue/operating income filed yet
+CHTR,2012-06-30,no revenue/operating income filed yet
+KHC,2012-06-30,not trading on date
+KHC,2013-06-30,not trading on date
+KHC,2014-06-30,not trading on date
+KHC,2015-06-30,not trading on date
+KHC,2016-06-30,stale financials (2014-12-27)
+WBA,all,no price history (delisted / taken private)
+ABBV,2012-06-30,not trading on date
+ABBV,2013-06-30,no revenue/operating income filed yet
+MDT,2012-06-30,no revenue/operating income filed yet
+MDT,2013-06-30,no revenue/operating income filed yet
+MDT,2014-06-30,no revenue/operating income filed yet
+PSX,2012-06-30,no revenue/operating income filed yet
+NEM,2012-06-30,no revenue/operating income filed yet
+NEM,2013-06-30,no revenue/operating income filed yet
+NEM,2018-06-30,stale financials (2016-12-31)
+FCX,2012-06-30,no revenue/operating income filed yet
+FCX,2013-06-30,no revenue/operating income filed yet

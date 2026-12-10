@@ -1,0 +1,6 @@
+# Large per-company downloads: re-created by src/fetch_data.py (hashes in data/raw/MANIFEST.json)
+data/raw/companyfacts/
+data/raw/submissions/
+data/raw/prices/
+data/raw/company_tickers.json
+__pycache__/

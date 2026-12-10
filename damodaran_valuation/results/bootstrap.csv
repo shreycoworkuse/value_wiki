@@ -1,0 +1,6 @@
+set,tickers,rows,untuned 95% CI,tuned 95% CI,tuned − untuned 95% CI
+ALL TEST,105,774,0.467–0.603,0.433–0.576,-0.080 to +0.028
+"TEST-ticker (2012-18, unseen tickers)",37,249,0.370–0.642,0.362–0.569,-0.120 to +0.036
+"TEST-both (2019-23, unseen tickers)",37,185,0.451–0.636,0.438–0.690,-0.067 to +0.146
+TRAIN,68,466,0.449–0.648,0.343–0.447,-0.237 to -0.072
+"TEST-time (2019-23, seen tickers)",68,340,0.462–0.674,0.420–0.603,-0.125 to +0.020
