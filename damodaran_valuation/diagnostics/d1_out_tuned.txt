@@ -1,0 +1,83 @@
+BASE CONFIG: tuned
+rows floored at 1% mcap: 31 negative equity: 28
+
+== TV share (non-utility rows, opa>0) ==
+count    1162.000
+mean        0.628
+std         0.240
+min        -0.681
+10%         0.475
+25%         0.546
+50%         0.610
+75%         0.683
+90%         0.788
+max         6.420
+dtype: float64
+PV(yrs1-10)/market-implied op. assets: median 0.303
+PV(TV)/market-implied op. assets: median 0.492
+Spearman(TV share, log err) 0.391
+Spearman(TV share, |log err|) -0.155
+                   n   bias  med_abs
+q                                   
+(-0.682, 0.532]  233 -0.841    0.848
+(0.532, 0.588]   232 -0.344    0.401
+(0.588, 0.633]   232 -0.232    0.352
+(0.633, 0.71]    232  0.043    0.359
+(0.71, 6.42]     233 -0.034    0.547
+                    n  tv_share  pv10_over_mktEV   bias
+sector                                                 
+Communication      94     0.732            0.275 -0.037
+Consumer Disc.    156     0.620            0.267 -0.382
+Consumer Staples  175     0.592            0.293 -0.365
+Energy            124     0.583            0.400 -0.023
+Health Care       187     0.640            0.290 -0.232
+Industrials       156     0.568            0.319 -0.323
+Materials          78     0.579            0.255 -0.465
+Technology        192     0.613            0.350 -0.046
+rows with PV(yrs1-10)<0: 35 of 1168
+
+== implied levers (non-utility, untuned base) ==
+terminal g                             assumed med 0.0232 | implied med 0.0470 p25 -0.0073 p75 0.0736 | gap med +0.0265 | solved 65% cens V<P 19% V>P 16%
+terminal g (ROIC_T=current ROIC)       assumed med 0.0232 | implied med 0.0410 p25 -0.0073 p75 0.0692 | gap med +0.0212 | solved 67% cens V<P 17% V>P 16%
+WACC shift (pp, initial+terminal)      assumed med 0.0000 | implied med -0.0108 p25 -0.0262 p75 0.0074 | gap med -0.0108 | solved 94% cens V<P 3% V>P 3%
+target margin                          assumed med 0.1621 | implied med 0.2041 p25 0.1243 p75 0.3281 | gap med +0.0337 | solved 99% cens V<P 1% V>P 0%
+sales-to-capital                       assumed med 1.5889 | implied med 10.0000 p25 0.2000 p75 10.0000 | gap med +6.8436 | solved 10% cens V<P 61% V>P 29%
+high growth yrs1-5                     assumed med 0.0472 | implied med 0.1105 p25 0.0344 p75 0.1946 | gap med +0.0502 | solved 94% cens V<P 5% V>P 1%
+terminal ROIC                          assumed med 0.1117 | implied med 1.5000 p25 0.0000 p75 1.5000 | gap med +1.3042 | solved 13% cens V<P 58% V>P 29%
+
+== by sector: median implied - assumed (censored rows set to grid bound) ==
+                  terminal g  terminal g (ROIC_T=current ROIC)  WACC shift (pp, initial+terminal)  target margin  sales-to-capital  high growth yrs1-5  terminal ROIC
+sector                                                                                                                                                               
+Communication          0.007                             0.002                             -0.001          0.004             0.325               0.007          0.013
+Consumer Disc.         0.030                             0.025                             -0.016          0.041             6.606               0.078          1.333
+Consumer Staples       0.028                             0.022                             -0.014          0.043             7.394               0.069          1.334
+Energy                 0.012                             0.003                             -0.003          0.005             0.867               0.021          0.034
+Health Care            0.030                             0.024                             -0.010          0.047             8.816               0.049          1.377
+Industrials            0.030                             0.024                             -0.013          0.049             7.230               0.063          1.361
+Materials              0.042                             0.037                             -0.019          0.049             8.207               0.106          1.400
+Technology             0.006                             0.003                             -0.003          0.010             1.830               0.011          0.186
+sector
+Communication        94
+Consumer Disc.      156
+Consumer Staples    175
+Energy              129
+Health Care         187
+Industrials         156
+Materials            79
+Technology          192
+dtype: int64
+sector                               Communication  Consumer Disc.  Consumer Staples  Energy  Health Care  Industrials  Materials  Technology
+terminal g A                                 0.023           0.023             0.023   0.023        0.023        0.023      0.023       0.023
+terminal g I                                 0.022           0.051             0.052   0.037        0.051        0.050      0.064       0.025
+terminal g (ROIC_T=current ROIC) A           0.023           0.023             0.023   0.023        0.023        0.023      0.023       0.023
+terminal g (ROIC_T=current ROIC) I           0.016           0.047             0.047   0.029        0.043        0.044      0.057       0.022
+WACC shift (pp, initial+terminal) A          0.000           0.000             0.000   0.000        0.000        0.000      0.000       0.000
+WACC shift (pp, initial+terminal) I         -0.001          -0.016            -0.014  -0.003       -0.010       -0.013     -0.019      -0.003
+target margin A                              0.193           0.123             0.156   0.111        0.214        0.138      0.135       0.228
+target margin I                              0.194           0.160             0.217   0.135        0.266        0.198      0.192       0.224
+sales-to-capital A                           1.013           2.929             2.298   1.496        0.921        2.035      1.507       1.415
+sales-to-capital I                           1.361          10.000            10.000   1.988       10.000       10.000     10.000       5.153
+high growth yrs1-5 A                         0.090           0.063             0.029   0.015        0.078        0.020      0.025       0.061
+high growth yrs1-5 I                         0.140           0.143             0.091   0.111        0.128        0.087      0.175       0.065
+terminal ROIC A                              0.098           0.151             0.114   0.086        0.098        0.114      0.091       0.165
+terminal ROIC I                              0.119           1.500             1.500   0.127        1.500        1.500      1.500       0.290

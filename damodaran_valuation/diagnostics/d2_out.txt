@@ -1,0 +1,58 @@
+rows with 3y-ahead data (non-utility): 870
+
+== revenue growth (annual) ==
+5y hist CAGR (capped) vs realized 3y       n= 870 median fc 0.0441 real 0.0422 bias(med fc-real) -0.0003 mean +0.0042 MAE 0.0536
+riskfree vs realized 3y                    n= 870 median fc 0.0230 real 0.0422 bias(med fc-real) -0.0216 mean -0.0298 MAE 0.0534
+50/50 blend hist & rf                      n= 870 median fc 0.0326 real 0.0422 bias(med fc-real) -0.0122 mean -0.0128 MAE 0.0537
+corr(hist, realized) spearman 0.235
+OLS realized = 0.029 + 0.392 * hist
+
+== operating margin (avg yrs 1-3, lease/R&D-adjusted) ==
+untuned forecast (current; cyc=5y avg)     n= 868 median fc 0.1587 real 0.1623 bias(med fc-real) -0.0038 mean -0.0026 MAE 0.0214
+tuned forecast (50/50 industry)            n= 868 median fc 0.1603 real 0.1623 bias(med fc-real) -0.0074 mean -0.0074 MAE 0.0234
+current margin                             n= 868 median fc 0.1603 real 0.1623 bias(med fc-real) -0.0022 mean -0.0040 MAE 0.0211
+industry margin (3y)                       n= 868 median fc 0.1538 real 0.1623 bias(med fc-real) -0.0238 mean -0.0294 MAE 0.0518
+firm 5y avg margin                         n= 707 median fc 0.1551 real 0.1653 bias(med fc-real) -0.0094 mean -0.0107 MAE 0.0260
+firm margin above industry: share 0.631 | of those, realized-current median -0.0019 | realized-industry 0.0552
+
+== sales-to-capital / reinvestment (3y window) ==
+dic: pooled marginal dRev/dIC = 0.93; median dIC/dRev (rows dRev>0) = 0.683 vs median 1/ind_s2c = 0.711, 1/firm_s2c = 0.835
+     share of rows where dIC<0 though dRev>0: 0.22
+dic_xl: pooled marginal dRev/dIC = 1.02; median dIC/dRev (rows dRev>0) = 0.586 vs median 1/ind_s2c = 0.711, 1/firm_s2c = 0.835
+     share of rows where dIC<0 though dRev>0: 0.21
+median industry s2c 1.41, firm s2c 1.15
+                  ind_s2c  firm_s2c  pooled_marg_s2c  pooled_marg_s2c_xl  rr_fc_med  rr_real_med  rr_real_xl_med   g_fc  g_real3
+sector                                                                                                                          
+Communication       0.989     0.772            0.560               0.613      0.657        0.735           0.668  0.115    0.080
+Consumer Disc.      2.415     2.663            3.458               5.548      0.260        0.023           0.023  0.065    0.067
+Consumer Staples    1.860     2.125          -52.248             -25.362      0.144        0.094           0.083  0.029    0.016
+Energy              0.757     1.010           -3.325              -3.102      0.288        0.324           0.362  0.004   -0.028
+Health Care         0.916     0.559            1.010               1.024      0.343        0.434           0.427  0.076    0.079
+Industrials         2.199     1.353            0.658               0.703      0.094        0.240           0.226  0.016    0.021
+Materials           1.507     0.962            1.609               1.831      0.198        0.205           0.199  0.014    0.010
+Technology          1.244     1.073            0.851               0.913      0.236        0.294           0.285  0.053    0.061
+reinvestment rate untuned (yrs1-3) vs realized dIC/NOPAT n= 868 median fc 0.2381 real 0.2585 bias(med fc-real) +0.0217 mean -0.0201 MAE 0.4518
+reinvestment rate untuned vs realized ex-lease n= 868 median fc 0.2381 real 0.2367 bias(med fc-real) +0.0189 mean +0.0231 MAE 0.4397
+reinvestment rate tuned vs realized ex-lease n= 868 median fc 0.1984 real 0.2367 bias(med fc-real) -0.0346 mean -0.1947 MAE 0.4063
+
+== ROIC ==
+current ROIC vs realized yrs1-3 avg        n=1064 median fc 0.1463 real 0.1480 bias(med fc-real) -0.0031 mean +0.0494 MAE 0.0343
+median current ROIC 0.146 share ROIC> 15% 0.48
+                   g_fc  g_real3   m_fc  m_real3  m_ind
+sector                                                 
+Communication     0.090    0.080  0.211    0.209  0.186
+Consumer Disc.    0.063    0.067  0.137    0.135  0.097
+Consumer Staples  0.029    0.016  0.148    0.153  0.136
+Energy            0.015   -0.028  0.079    0.051  0.111
+Health Care       0.078    0.079  0.223    0.228  0.185
+Industrials       0.020    0.021  0.153    0.154  0.118
+Materials         0.025    0.010  0.129    0.140  0.132
+Technology        0.061    0.061  0.235    0.254  0.214
+spearman(log err, growth fc error) 0.266
+spearman(log err, margin fc error) 0.419
+
+== long-horizon persistence: ROIC and growth h years ahead ==
+h= 3 n= 867: median excess ROIC now 0.069 -> at t+h 0.075; share ROIC_t+h > WACC_T: 0.82; spearman(now,t+h) 0.642; rev CAGR model 0.044 realized 0.042
+h= 5 n= 671: median excess ROIC now 0.065 -> at t+h 0.075; share ROIC_t+h > WACC_T: 0.82; spearman(now,t+h) 0.512; rev CAGR model 0.047 realized 0.041
+h= 8 n= 376: median excess ROIC now 0.062 -> at t+h 0.075; share ROIC_t+h > WACC_T: 0.82; spearman(now,t+h) 0.405; rev CAGR model 0.047 realized 0.037
+h=10 n= 181: median excess ROIC now 0.062 -> at t+h 0.087; share ROIC_t+h > WACC_T: 0.88; spearman(now,t+h) 0.429; rev CAGR model 0.041 realized 0.041

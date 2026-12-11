@@ -1,0 +1,18 @@
+raw effective tax (tax/pretax, pretax>0) by period:
+                     n  raw_eff_med  ...  share_raw_gt_marg  pretax_missing
+period                               ...                                   
+2012-17 (t_m=40%)  575        0.291  ...                NaN            0.01
+2018-23 (t_m=25%)  593        0.203  ...                NaN            0.00
+
+[2 rows x 7 columns]
+2012-17 (t_m=40%) share raw eff > marginal: 0.08 | share t_eff defaulted to marginal (pretax missing/<=0): 0.057
+2018-23 (t_m=25%) share raw eff > marginal: 0.238 | share t_eff defaulted to marginal (pretax missing/<=0): 0.052
+{2012: 0.315, 2013: 0.306, 2014: 0.304, 2015: 0.294, 2016: 0.283, 2017: 0.263, 2018: 0.27, 2019: 0.19, 2020: 0.194, 2021: 0.205, 2022: 0.185, 2023: 0.213}
+{'Communication': 0.227, 'Consumer Disc.': 0.25, 'Consumer Staples': 0.25, 'Energy': 0.25, 'Health Care': 0.178, 'Industrials': 0.25, 'Materials': 0.25, 'Technology': 0.202}
+
+non-utility rows; untuned baseline:
+untuned                                                 med|le| 0.550 bias -0.436 | median dlog V +0.000 pre-2018 +0.000 post +0.000
+hold effective tax throughout (tax_conv=False)          med|le| 0.486 bias -0.334 | median dlog V +0.084 pre-2018 +0.130 post +0.042
+marginal = federal statutory only (35%/21%), converge   med|le| 0.510 bias -0.383 | median dlog V +0.052 pre-2018 +0.063 post +0.044
+t_marg := t_eff (also in WACC relevering? no - WACC fixed) med|le| 0.486 bias -0.334 | median dlog V +0.084 pre-2018 +0.130 post +0.042
+flat 'cash-tax' proxy 26% pre-2018 / 17% post           med|le| 0.472 bias -0.279 | median dlog V +0.124 pre-2018 +0.187 post +0.101
