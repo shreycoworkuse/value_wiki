@@ -1,0 +1,30 @@
+{
+  "_note": "Inputs no free feed provides. Leave a field out (do not guess): unknowns cost confidence, never earn points.",
+  "qualitative": {
+    "analyst_count": 1,
+    "institutional_ownership_pct": 12,
+    "insider_buying_12m": true,
+    "insider_ownership_pct": 45,
+    "promoter_pledge_pct": 0,
+    "governance_flag": false,
+    "auditor_resignation": false,
+    "going_concern": false,
+    "catalysts": ["buyback"],
+    "forward_pe": 9.5,
+    "expected_eps_growth_5y": 0.18,
+    "rerating_potential": 1.8,
+    "foreign_currency_debt": false,
+    "oil_sensitive": false,
+    "years_listed": 12,
+    "circle_of_competence": true
+  },
+  "sector": {
+    "capex_trend": "falling",
+    "issuance_wave": false,
+    "young_firm_gains": false,
+    "policy": "implementation",
+    "momentum_override": 0.08,
+    "runup_2y_override": 0.35
+  },
+  "macro": {}
+}

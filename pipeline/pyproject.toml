@@ -1,0 +1,16 @@
+[project]
+name = "needle"
+version = "0.1.0"
+description = "Point-in-time stock classifier for the small-capital needle-hunting framework"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+global = ["yfinance>=0.2"]
+test = ["pytest", "pandas"]
+
+[project.scripts]
+needle = "needle.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["needle*"]

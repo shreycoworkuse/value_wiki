@@ -1,0 +1,7 @@
+{
+  "_note": "Manual macro readings for the US, December 2026, from reports/Macro layer for needle hunting.md (news summaries, UNVERIFIED). With FRED reachable, HY OAS, 10-yr, fed funds, dollar and oil are fetched automatically and these only fill gaps.",
+  "fed_hiking": true,
+  "cape": 38,
+  "top10_concentration": 0.39,
+  "dxy_level": 105.5
+}

@@ -1,0 +1,11 @@
+{
+  "_note": "Manual macro readings for India, December 2026, from reports/Macro layer for needle hunting.md. Values came from news summaries and are UNVERIFIED: check RBI, NSE, NSDL and AMFI before use. trend_on is deliberately left out: read the Nifty Smallcap 250 against its 10-month average at month-end, or pass --trend-symbol.",
+  "local_cb_hiking": true,
+  "local_cpi_above_target": true,
+  "currency_record_low": true,
+  "fpi_selling_bn_qtr": 7.5,
+  "smallcap_pe_vs_median": 1.2,
+  "ipo_froth": true,
+  "sip_falling_3m": false,
+  "local_credit_event": false
+}
