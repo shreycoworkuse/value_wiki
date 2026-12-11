@@ -29,12 +29,15 @@ STEPS = {"monthly": 30, "quarterly": 91, "yearly": 365}
 
 
 def load_series(spec: str | None):
-    """'stooq:^rut', 'yf:^CNXSC', 'csv:path/to/file.csv' -> list[PriceBar]."""
+    """'yahoo:^RUT', 'stooq:^rut', 'yf:^CNXSC', 'csv:path/to/file.csv' -> list[PriceBar]."""
     if not spec:
         return []
     kind, _, sym = spec.partition(":")
     if not sym:
-        kind, sym = "stooq", spec
+        kind, sym = "yahoo", spec
+    if kind == "yahoo":
+        from .providers.yahoo import yahoo_prices
+        return yahoo_prices(sym)
     if kind == "csv":
         return load_price_csv(Path(sym).read_text())
     if kind == "stooq":

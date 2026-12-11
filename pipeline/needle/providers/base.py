@@ -17,7 +17,7 @@ from ..models import AnnualFinancials, CompanySnapshot, PriceBar, Qualitative
 CACHE_DIR = Path(os.environ.get("NEEDLE_CACHE", Path.home() / ".cache" / "needle"))
 # SEC asks automated clients to identify themselves. Set NEEDLE_USER_AGENT to
 # "your-app your-contact" before using the SEC provider.
-USER_AGENT = os.environ.get("NEEDLE_USER_AGENT", "needle-pipeline research-tool")
+USER_AGENT = os.environ.get("NEEDLE_USER_AGENT", "needle-pipeline research-tool contact@example.com")
 
 
 class DataUnavailable(RuntimeError):

@@ -250,3 +250,14 @@ def test_yfinance_provider_parsing_with_fake_module(monkeypatch):
     old = build_snapshot(raw, date(2023, 6, 30) - timedelta(days=3 * 365))
     assert old.qualitative.analyst_count is None
     assert any("describes today" in n for n in old.notes)
+
+
+def test_impairment_added_back_for_valuation_not_fscore():
+    s = snap("NEEDLECO")
+    s.annuals[-1].impairment = 40e6
+    s.annuals[-1].net_income = s.annuals[-1].net_income - 40e6   # GAAP loss from a write-down
+    m = compute(s)
+    assert m["net_income_gaap"] < 0 < m["net_income"]
+    assert m["pe"] is not None and m["pe_gaap"] is None
+    c = classify(s, green())
+    assert c.label != "AVOID_PERMANENT_LOSS"

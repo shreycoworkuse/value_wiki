@@ -65,7 +65,7 @@ def to_text(c) -> str:
             L.append(f"      {r}")
     L.append("")
     L.append("KEY METRICS")
-    for k in ("price", "market_cap_usd", "fcf_yield", "pe", "forward_pe", "ev_ebit", "pb", "price_to_ncav", "fscore",
+    for k in ("price", "market_cap_usd", "fcf_yield", "pe", "pe_gaap", "impairment", "forward_pe", "ev_ebit", "pb", "price_to_ncav", "fscore",
               "net_debt_ebitda", "interest_cover", "roce", "asset_growth", "ebitda_growth", "dilution_per_year",
               "ret_3m", "ret_6m", "drawdown_3y", "max_daily_return_1m", "volatility_1y", "median_daily_value_usd"):
         v = c.metrics.get(k)
@@ -79,7 +79,7 @@ def to_text(c) -> str:
         L.append("")
         L.append("WHAT HAPPENED NEXT (not used in the classification)")
         L.append(f"  1-yr return {o['return_1y']:+.1%} ({o['bucket']}), max drawdown {o['max_drawdown']:+.1%}"
-                 + (f", vs benchmark {o['excess_return']:+.1%}" if "excess_return" in o else "")
+                 + (f"; benchmark {o['benchmark_return']:+.1%}, excess {o['excess_return']:+.1%}" if "excess_return" in o else "")
                  + ("" if o["complete"] else f"  [incomplete: data to {o['end_date']}]"))
     if c.notes:
         L.append("")

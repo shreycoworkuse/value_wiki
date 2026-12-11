@@ -30,6 +30,7 @@ class AnnualFinancials:
     long_term_debt: Optional[float] = None
     cash: Optional[float] = None
     interest_expense: Optional[float] = None  # positive number
+    impairment: Optional[float] = None        # non-cash goodwill/intangible/asset impairment charged in EBIT
     shares: Optional[float] = None
     receivables: Optional[float] = None
     inventory: Optional[float] = None

@@ -23,11 +23,23 @@ def _growth(new, old):
 
 
 def _ebitda(a: AnnualFinancials):
+    """Underlying EBITDA: non-cash impairments added back (normalised earnings)."""
     if a.ebitda is not None:
-        return a.ebitda
-    if a.ebit is not None and a.depreciation is not None:
-        return a.ebit + a.depreciation
-    return a.ebit  # conservative fallback: EBIT understates EBITDA
+        base = a.ebitda
+    elif a.ebit is not None and a.depreciation is not None:
+        base = a.ebit + a.depreciation
+    else:
+        base = a.ebit  # conservative fallback: EBIT understates EBITDA
+    return None if base is None else base + (a.impairment or 0.0)
+
+
+def _ebit_u(a: AnnualFinancials):
+    return None if a.ebit is None else a.ebit + (a.impairment or 0.0)
+
+
+def _ni_u(a: AnnualFinancials):
+    """Net income with impairments added back pre-tax (approximation: the tax effect is ignored)."""
+    return None if a.net_income is None else a.net_income + (a.impairment or 0.0)
 
 
 @dataclass
@@ -119,29 +131,34 @@ def compute(snap: CompanySnapshot, capital_usd: float = 100_000.0, cfg=None) -> 
     fcf = cur.cfo - cur.capex if cur.cfo is not None and cur.capex is not None else None
     m.set("fcf", fcf)
     m.set("fcf_yield", _div(fcf, mcap))
-    m.set("pe", _div(mcap, cur.net_income) if cur.net_income and cur.net_income > 0 else None)
-    m.set("earnings_yield", _div(cur.net_income, mcap))
+    ni_u, ebit_u = _ni_u(cur), _ebit_u(cur)
+    m.set("impairment", cur.impairment)
+    m.set("net_income_gaap", cur.net_income)
+    m.set("pe", _div(mcap, ni_u) if ni_u and ni_u > 0 else None)
+    m.set("pe_gaap", _div(mcap, cur.net_income) if cur.net_income and cur.net_income > 0 else None)
+    m.set("earnings_yield", _div(ni_u, mcap))
     m.set("forward_pe", snap.qualitative.forward_pe)
-    m.set("ev_ebit", _div(ev, cur.ebit) if cur.ebit and cur.ebit > 0 else None)
+    m.set("ev_ebit", _div(ev, ebit_u) if ebit_u and ebit_u > 0 else None)
     m.set("pb", _div(mcap, cur.equity) if cur.equity and cur.equity > 0 else None)
     ncav = cur.current_assets - cur.total_liabilities if cur.current_assets is not None and cur.total_liabilities is not None else None
     m.set("ncav", ncav)
     m.set("price_to_ncav", _div(mcap, ncav) if ncav and ncav > 0 else None)
     m.set("net_cash", None if net_debt is None else net_debt < 0)
     m.set("net_debt_ebitda", _div(net_debt, ebitda) if ebitda and ebitda > 0 else None)
-    m.set("interest_cover", _div(cur.ebit, cur.interest_expense) if cur.interest_expense and cur.interest_expense > 0 else (float("inf") if cur.interest_expense == 0 or (debt == 0) else None))
+    m.set("interest_cover", _div(ebit_u, cur.interest_expense) if cur.interest_expense and cur.interest_expense > 0 else (float("inf") if cur.interest_expense == 0 or (debt == 0) else None))
     m.set("fcf_over_interest", _div(fcf, cur.interest_expense) if cur.interest_expense else None)
     m.set("roa", _div(cur.net_income, cur.total_assets))
     cap_employed = cur.total_assets - cur.current_liabilities if cur.total_assets is not None and cur.current_liabilities is not None else None
-    m.set("roce", _div(cur.ebit, cap_employed))
+    m.set("roce", _div(ebit_u, cap_employed))
     m.set("gross_profitability", _div(cur.gross_profit, cur.total_assets))
-    m.set("ocf_ni", _div(cur.cfo, cur.net_income) if cur.net_income and cur.net_income > 0 else None)
+    m.set("ocf_ni", _div(cur.cfo, ni_u) if ni_u and ni_u > 0 else None)
     m.set("revenue", cur.revenue)
     m.set("interest_expense", cur.interest_expense)
     m.set("debt", debt)
     m.set("gross_profit", cur.gross_profit)
-    m.set("ebit", cur.ebit)
-    m.set("net_income", cur.net_income)
+    m.set("ebit", ebit_u)
+    m.set("net_income", ni_u)
+    m.set("cfo", cur.cfo)
     m.set("cash", cur.cash)
 
     roes = [_div(a.net_income, a.equity) for a in A[-10:] if a.equity and a.equity > 0 and a.net_income is not None]
@@ -154,13 +171,15 @@ def compute(snap: CompanySnapshot, capital_usd: float = 100_000.0, cfg=None) -> 
         m.set("fscore", f if n >= 7 else None)
         m.set("fscore_n", n)
         m.values["fscore_components"] = comps
-        m.set("asset_growth", _growth(cur.total_assets, prev.total_assets))
+        # impairments shrink assets mechanically; measure investment growth before the write-down
+        ta_u = cur.total_assets + (cur.impairment or 0.0) if cur.total_assets is not None else None
+        m.set("asset_growth", _growth(ta_u, prev.total_assets))
         m.set("ebitda_growth", _growth(ebitda, _ebitda(prev)))
         m.set("revenue_growth", _growth(cur.revenue, prev.revenue))
         m.set("receivables_growth", _growth(cur.receivables, prev.receivables))
         m.set("inventory_growth", _growth(cur.inventory, prev.inventory))
         m.set("roa_prev", _div(prev.net_income, prev.total_assets))
-        m.set("roce_prev", _div(prev.ebit, prev.total_assets - prev.current_liabilities) if prev.total_assets is not None and prev.current_liabilities is not None else None)
+        m.set("roce_prev", _div(_ebit_u(prev), prev.total_assets - prev.current_liabilities) if prev.total_assets is not None and prev.current_liabilities is not None else None)
         fcf_prev = prev.cfo - prev.capex if prev.cfo is not None and prev.capex is not None else None
         m.set("fcf_prev", fcf_prev)
         debt_prev = prev.total_debt if prev.total_debt is not None else prev.long_term_debt

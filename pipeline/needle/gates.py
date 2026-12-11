@@ -38,10 +38,14 @@ def survival(m, cfg=DEFAULT) -> Gate:
         g.status = UNVERIFIED
         g.reasons.append("Missing net income, net debt or EBITDA")
         return g
-    if ni < 0 and nd > 0:
+    cfo = m["cfo"]
+    if (ni < 0 or (cfo is not None and cfo < 0)) and nd > 0:
         g.status = FAIL
-        g.reasons.append("Unprofitable with net debt: Bessembinder's worst-performer profile [E]")
+        g.reasons.append("Unprofitable (after adding back impairments) or cash-burning, with net debt: "
+                         "Bessembinder's worst-performer profile [E]")
         return g
+    if m["impairment"] and m["net_income_gaap"] is not None and m["net_income_gaap"] < 0 <= ni:
+        g.reasons.append(f"GAAP loss is due to a {m['impairment']:,.0f} non-cash impairment; underlying profit positive")
     ok_bs = False
     if m["net_cash"]:
         ok_bs = True

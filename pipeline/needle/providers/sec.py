@@ -13,6 +13,7 @@ from datetime import date
 from ..models import AnnualFinancials
 from .base import DataUnavailable, Provider, RawCompany, http_get, parse_date
 from .stooq import stooq_prices
+from .yahoo import yahoo_prices
 
 TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 FACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
@@ -46,6 +47,11 @@ TAGS = {
     "receivables": ["AccountsReceivableNetCurrent", "ReceivablesNetCurrent"],
     "inventory": ["InventoryNet"],
     "liab_and_equity": ["LiabilitiesAndStockholdersEquity"],
+    "impairment_total": ["AssetImpairmentCharges", "GoodwillAndIntangibleAssetImpairment"],
+    "impairment_goodwill": ["GoodwillImpairmentLoss"],
+    "impairment_intangible": ["ImpairmentOfIntangibleAssetsExcludingGoodwill",
+                              "ImpairmentOfIntangibleAssetsIndefinitelivedExcludingGoodwill",
+                              "ImpairmentOfIntangibleAssetsFinitelived"],
 }
 
 
@@ -85,16 +91,17 @@ class SecProvider(Provider):
             raise DataUnavailable(f"ticker {symbol} not in SEC list")
         facts = json.loads(http_get(FACTS_URL.format(cik=int(row["cik_str"]))))
         versions = parse_company_facts(facts)
-        prices = []
+        prices, note = [], None
         try:
-            prices = stooq_prices(f"{symbol.lower().replace('.', '-')}.us")
-        except DataUnavailable as exc:
-            note = f"price data unavailable: {exc}"
-        else:
-            note = None
+            prices = yahoo_prices(symbol.upper().replace(".", "-"))
+        except DataUnavailable:
+            try:
+                prices = stooq_prices(f"{symbol.lower().replace('.', '-')}.us")
+            except DataUnavailable as exc:
+                note = f"price data unavailable: {exc}"
         raw = RawCompany(ticker=symbol.upper(), name=row["title"], country="US", currency="USD",
                          annual_versions=versions, prices=prices, pit_fundamentals=True,
-                         source="SEC EDGAR companyfacts + Stooq prices")
+                         source="SEC EDGAR companyfacts + Yahoo/Stooq prices")
         if note:
             raw.notes.append(note)
         return raw
@@ -144,6 +151,8 @@ def parse_company_facts(facts: dict) -> list:
             a.total_liabilities = v["liab_and_equity"] - a.equity
         if a.long_term_debt is not None or "debt_current" in v:
             a.total_debt = (a.long_term_debt or 0.0) + v.get("debt_current", 0.0)
+        parts = v.get("impairment_goodwill", 0.0) + v.get("impairment_intangible", 0.0)
+        a.impairment = max(v.get("impairment_total", 0.0), parts) if ("impairment_total" in v or parts) else None
         if a.ebit is not None and a.depreciation is not None:
             a.ebitda = a.ebit + a.depreciation
         a.shares = cover.get(filed, v.get("shares_gaap"))

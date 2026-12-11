@@ -8,6 +8,8 @@ URL = "https://stooq.com/q/d/l/?s={sym}&i=d"
 
 def stooq_prices(symbol: str) -> list:
     text = http_get(URL.format(sym=symbol.lower()), max_age_hours=12)
+    if text.lstrip().startswith("<"):
+        raise DataUnavailable(f"Stooq returned a web page (bot check), not CSV, for {symbol}")
     rows = load_price_csv(text)
     if not rows:
         raise DataUnavailable(f"Stooq returned no rows for {symbol}")
