@@ -5,7 +5,7 @@ A self-contained research folder inside `value_wiki`. It has three parts:
 1. A step-by-step, as-deterministic-as-possible stock valuation procedure distilled
    from Aswath Damodaran's books, blog, lectures, spreadsheets and datasets.
 2. A point-in-time backtest of that procedure on 105 US large caps (1,240
-   company-years, 2012–2023) against the market value on each date, with
+   company-years, 2012–2023; v2 adds 2024–2026 as a fresh hold-out) against the market value on each date, with
    train/test splits.
 3. A constrained tuning step, with error rates and one combined tuned-vs-untuned chart.
 
@@ -14,14 +14,28 @@ A self-contained research folder inside `value_wiki`. It has three parts:
 | File | What it is |
 |---|---|
 | [`FRAMEWORK.md`](FRAMEWORK.md) | **The procedure.** Steps 0–9, formulas, defaults, and the judgment points with their mechanical defaults. Steps changed by the backtest are marked [TUNED]. |
-| [`results/RESULTS.md`](results/RESULTS.md) | **Error rates**, train/test tables, bootstrap intervals, sector breakdown, interpretation and limitations. |
+| [`results/RESULTS_v2.md`](results/RESULTS_v2.md) | **Current results (v2)**: data bugs fixed, research/audit-driven framework, 2024–26 fresh hold-out. |
+| [`results/PREREGISTRATION_v2.md`](results/PREREGISTRATION_v2.md) | The v2 configuration and evaluation plan, committed before v2 was run. |
+| [`reports/DCF valuation error improvements.md`](reports/DCF%20valuation%20error%20improvements.md) | Research report: why the v1 DCF missed, what the literature says, the prioritised change list. |
+| [`diagnostics/DIAGNOSTICS.md`](diagnostics/DIAGNOSTICS.md) | Independent audit of v1 errors (implied levers, forecast vs realised, data bugs). |
+| [`council_verdict_2_transcript.md`](council_verdict_2_transcript.md) | Second council: where the framework lags. |
+| [`results/RESULTS.md`](results/RESULTS.md) | v1 results (superseded): **Error rates**, train/test tables, bootstrap intervals, sector breakdown, interpretation and limitations. |
 | [`results/tuned_vs_untuned.png`](results/tuned_vs_untuned.png) | The combined chart. |
 | [`reports/Damodaran valuation methodology.md`](reports/Damodaran%20valuation%20methodology.md) | The cited research report behind every rule (about 6,500 words). |
 | [`results/data_validation.md`](results/data_validation.md) | Data-correctness checks: hand-checked 10-K figures, a market-cap vs public-float cross-check and a riskfree-rate check. |
 | [`council_verdict.md`](council_verdict.md) | A five-advisor "council" review of the backtest design, run before any code was written. It shaped the design: no tuning of discount-rate structure, a point-in-time data rule, a pricing baseline and a predictive check. |
 | `research_notes/` | The raw research notes from four parallel research threads. |
 
-## Headline (held-out data)
+## Headline v2 (held-out data; see `results/RESULTS_v2.md`)
+
+| Median \|log error\| | Untuned v1 | Tuned v1 | **v2** | EV/Sales | EV/EBITDA |
+|---|---|---|---|---|---|
+| All test 2012–23 (774 rows) | 0.539 | 0.508 | **0.399** | 0.356 | 0.345 |
+| Fresh hold-out 2024–26 (315 rows) | 0.656 | 0.609 | **0.460** | 0.402 | 0.304 |
+
+v2 is significantly better than both v1 models (bootstrap CIs exclude zero). It now ties the EV/Sales multiple but still trails EV/EBITDA, values are still about 18–28% low, and it carries no return signal.
+
+## Headline v1 (held-out data, original run)
 
 | | Untuned | Tuned | Industry EV/Sales baseline |
 |---|---|---|---|

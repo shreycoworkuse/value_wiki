@@ -135,3 +135,29 @@ section lists all 17 (J1–J17), each with its source. The backtest-relevant one
 | Ginzu switch | Tax convergence to marginal | Yes → No (keep effective) | **Yes** |
 
 How well the procedure does, and what tuning did and did not achieve, is in [`results/RESULTS.md`](results/RESULTS.md).
+
+
+---
+
+## v2 changes (current default; see `results/PREREGISTRATION_v2.md`)
+
+v2 keeps steps 0–9 and changes these mechanical defaults:
+
+1. **Base-year EBIT:**
+   - Add back impairment charges.
+   - Use only income-statement facts from the same period as revenue.
+   - If OperatingIncomeLoss is missing or mis-tagged, fall back to pretax + interest, including for the margin history.
+2. **Tax:**
+   - Use the 3-year effective rate, Σtax / Σpretax, floored at 10% and capped at the marginal rate.
+   - Hold it through the terminal value; do not converge to the 40% / 25% marginal rate.
+3. **Growth, years 1–5:**
+   - Start from the median of the last 5 annual revenue growth rates, which is robust to acquisitions and spin-offs.
+   - Shrink it: g = 0.43 × that median + 0.57 × 3.4%. The weights come from realised growth on TRAIN rows.
+4. **Terminal ROIC:** WACC_T + 50% of (current ROIC − WACC_T). Terminal growth stays at the riskfree rate.
+5. **Reinvestment:**
+   - Use industry sales-to-capital.
+   - Floor it so that margin × (1 − t) × S2C ≥ WACC_T, so that growth never destroys value mechanically.
+   - Refiners (MPC, VLO, PSX) use their own S2C.
+6. **Margin:** keep the current margin; cyclical firms use the 5-year normalised margin.
+7. **Fallback:** if DCF equity ≤ 0, use the industry EV/Sales value.
+8. **Unchanged:** cost of capital (spot riskfree rate, Damodaran implied ERP, bottom-up beta, synthetic rating). It is not calibrated to prices.

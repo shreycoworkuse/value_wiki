@@ -29,6 +29,29 @@
   "cyc_norm": false,
   "util_ddm": true
  },
- "untuned_train_ic": -0.07707174225563404,
+ "v2": {
+  "g_weight": 1.0,
+  "g_cap": 0.25,
+  "hg_years": 5,
+  "m_weight": 1.0,
+  "m_hist": 0.0,
+  "m_conv": 5,
+  "s2c": "industry",
+  "roic_k": 0.5,
+  "tax_conv": false,
+  "term_wacc": "mature",
+  "g_add": 0.0,
+  "cyc_norm": true,
+  "util_ddm": true,
+  "g_mode": "median_shrunk",
+  "g_shrink_w": 0.43,
+  "g_base": 0.034,
+  "tax_src": "3y",
+  "add_impair": true,
+  "s2c_floor": true,
+  "fallback": "ev_sales"
+ },
+ "v2_fallback_rows": 30,
+ "untuned_train_ic": -0.08352773655289711,
  "grid_size": 144
 }

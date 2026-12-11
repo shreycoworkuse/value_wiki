@@ -1,3 +1,5 @@
+> **Update:** superseded by [`RESULTS_v2.md`](RESULTS_v2.md) (data bugs fixed, v2 framework, 2024-26 fresh hold-out). Correction from the independent audit: in the untuned model terminal ROIC = WACC makes terminal growth irrelevant, so the "g ≤ rf cap" did not bind there; it matters only once terminal ROIC > WACC.
+
 # Backtest results: Damodaran framework, untuned vs tuned
 
 ![Tuned vs untuned](tuned_vs_untuned.png)

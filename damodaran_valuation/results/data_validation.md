@@ -36,9 +36,9 @@ Max absolute difference: 0.00%
 
 ## 2. Market cap vs company-reported public float (same 30 June date)
 
-Pairs compared: 688 (calendar-year filers whose float date = our valuation date).
+Pairs compared: 806 (calendar-year filers whose float date = our valuation date).
 
-Median float/market-cap ratio: 0.992; share of pairs with ratio in [0.80, 1.02]: 92.3%
+Median float/market-cap ratio: 0.993; share of pairs with ratio in [0.80, 1.02]: 92.8%
 
 Outliers (ratio outside [0.80, 1.02]). Public float leaves out shares held by
 affiliates, so a ratio well below 1 is expected where insiders or affiliates hold
@@ -65,7 +65,9 @@ model: public float is used only for this check.
 | KHC      | 2018-06-30 |    38000000000 |  7.65884e+10 | 0.496159    |
 | HSY      | 2017-06-30 |    14885931198 |  2.403e+10   | 0.619474    |
 | CHTR     | 2022-06-30 |    50800000000 |  8.16872e+10 | 0.621885    |
+| CHTR     | 2025-06-30 |    37100000000 |  5.90881e+10 | 0.627876    |
 | CHTR     | 2021-06-30 |    90200000000 |  1.41657e+11 | 0.636749    |
+| CHTR     | 2024-06-30 |    28300000000 |  4.37947e+10 | 0.646197    |
 | KMI      | 2014-06-30 |    24279037627 |  3.72719e+10 | 0.651404    |
 | CHTR     | 2023-06-30 |    36900000000 |  5.64037e+10 | 0.654212    |
 | HSY      | 2023-06-30 |    36849433110 |  5.58842e+10 | 0.65939     |
@@ -82,9 +84,11 @@ model: public float is used only for this check.
 | GILD     | 2021-06-30 |    62600000000 |  8.63627e+10 | 0.72485     |
 | CHTR     | 2018-06-30 |    51500000000 |  7.03704e+10 | 0.731842    |
 | MAR      | 2016-06-30 |    12421427301 |  1.68962e+10 | 0.735159    |
+| HAL      | 2024-06-30 |    22200000000 |  2.99055e+10 | 0.742339    |
 | CHTR     | 2017-06-30 |    68000000000 |  9.15996e+10 | 0.742362    |
 | MAR      | 2013-06-30 |     9242186286 |  1.23988e+10 | 0.745408    |
 | UPS      | 2012-06-30 |    57146565574 |  7.63972e+10 | 0.748019    |
+| GILD     | 2025-06-30 |   103200000000 |  1.37914e+11 | 0.74829     |
 | UPS      | 2013-06-30 |    62370776544 |  8.30368e+10 | 0.751122    |
 | HAL      | 2023-06-30 |    22500000000 |  2.97634e+10 | 0.755962    |
 | UPS      | 2014-06-30 |    72546596423 |  9.54319e+10 | 0.760192    |
@@ -106,6 +110,7 @@ model: public float is used only for this check.
 | FCX      | 2016-06-30 |    14600000000 |  1.39489e+10 | 1.04668     |
 | ADP      | 2015-06-30 |    39778918109 |  3.76699e+10 | 1.05599     |
 | NEM      | 2015-06-30 |    12344658436 |  1.16764e+10 | 1.05723     |
+| LLY      | 2025-06-30 |   807887000000 |  7.38788e+11 | 1.09353     |
 | SLB      | 2016-06-30 |   109900000000 |  9.90346e+10 | 1.10971     |
 | ABBV     | 2020-06-30 |   171597270533 |  1.44987e+11 | 1.18354     |
 | VZ       | 2014-06-30 |   202799662275 |  1.67936e+11 | 1.2076      |
@@ -116,11 +121,12 @@ model: public float is used only for this check.
 
 ## 3. Cover-page shares vs diluted weighted-average shares
 
-Median ratio 0.990; rows outside [0.85, 1.15]: 1 of 1248
+Median ratio 0.991; rows outside [0.85, 1.15]: 2 of 1566
 
 | ticker   | date       |      shares |   diluted_wavg |   sh_ratio |
 |:---------|:-----------|------------:|---------------:|-----------:|
 | GM       | 2013-06-30 | 1.37464e+09 |      1.675e+09 |    0.82068 |
+| IP       | 2025-06-30 | 5.27902e+08 |      4.376e+08 |    1.20636 |
 
 ## 4. Riskfree rate source check (%, year end)
 
