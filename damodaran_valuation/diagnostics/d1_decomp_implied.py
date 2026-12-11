@@ -1,8 +1,11 @@
 """1. TV share decomposition + market-implied single levers (untuned base)."""
+import sys
 from common import *
 
 s, p = load()
-cfg = dict(UNT)
+BASE = sys.argv[1] if len(sys.argv) > 1 else "untuned"
+cfg = dict(UNT if BASE == "untuned" else TUN)
+print("BASE CONFIG:", BASE)
 d = decompose(p, cfg)
 L = le(p, cfg)
 fl = (M.value(p, cfg) < 0.01 * p.mktcap.values)
@@ -69,6 +72,10 @@ def mk_g(x):
     c = dict(cfg); c["g_add"] = x - rf
     return p, c, (x < wT - 0.0025)
 levers["terminal g"] = (mk_g, grid, rf.copy())
+def mk_g2(x):
+    q = p.copy(); q["roic_now"] = np.maximum(p.roic_now.fillna(0), wT); c = dict(cfg); c["g_add"] = x - rf; c["roic_k"] = 1.0
+    return q, c, (x < wT - 0.0025)
+levers["terminal g (ROIC_T=current ROIC)"] = (mk_g2, np.linspace(-0.04, 0.12, 321), rf.copy())
 # WACC shift (initial and terminal together)
 grid = np.linspace(-0.06, 0.12, 361)
 def mk_w(x):
@@ -106,24 +113,27 @@ imp = pd.DataFrame({"ticker": p.ticker, "date": p.date, "sector": p.sector, "le"
 for name, (mk, grid, base) in levers.items():
     F = scan(mk, grid)
     r, c = solve(F, grid, base)
+    hi_end = grid.min() if name.startswith("WACC") else grid.max()
+    lo_end = grid.max() if name.startswith("WACC") else grid.min()
+    imp[name + "|implied_b"] = np.where(c == "V<P all", hi_end, np.where(c == "V>P all", lo_end, r))
     imp[name + "|implied"] = r; imp[name + "|assumed"] = base; imp[name + "|cens"] = c
 sub = imp[nu].copy()
-sub.to_csv("implied_levers.csv", index=False)
+sub.to_csv(f"implied_levers_{BASE}.csv", index=False)
 print("\n== implied levers (non-utility, untuned base) ==")
 for name in levers:
-    a = sub[name + "|assumed"]; i = sub[name + "|implied"]; c = sub[name + "|cens"]
-    solved = i.notna()
+    a = sub[name + "|assumed"]; i = sub[name + "|implied_b"]; c = sub[name + "|cens"]
+    solved = sub[name + "|implied"].notna()
     print(f"{name:38s} assumed med {a.median():.4f} | implied med {i.median():.4f} "
           f"p25 {i.quantile(.25):.4f} p75 {i.quantile(.75):.4f} | gap med {(i - a).median():+.4f} | "
           f"solved {solved.mean():.0%} cens V<P {np.mean(c == 'V<P all'):.0%} V>P {np.mean(c == 'V>P all'):.0%}")
-print("\n== by sector: median implied - assumed (solved rows) ==")
+print("\n== by sector: median implied - assumed (censored rows set to grid bound) ==")
 gaps = pd.DataFrame({"sector": sub.sector})
 for name in levers:
-    gaps[name] = sub[name + "|implied"] - sub[name + "|assumed"]
+    gaps[name] = sub[name + "|implied_b"] - sub[name + "|assumed"]
 print(gaps.groupby("sector").median().round(3).to_string())
 print(gaps.groupby("sector").size())
 # implied absolute levels by sector
 lv = pd.DataFrame({"sector": sub.sector})
 for name in levers:
-    lv[name + " A"] = sub[name + "|assumed"]; lv[name + " I"] = sub[name + "|implied"]
+    lv[name + " A"] = sub[name + "|assumed"]; lv[name + " I"] = sub[name + "|implied_b"]
 print(lv.groupby("sector").median().round(3).T.to_string())
