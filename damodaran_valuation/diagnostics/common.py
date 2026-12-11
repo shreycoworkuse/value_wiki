@@ -83,3 +83,8 @@ def decompose(p, cfg):
     return dict(pv_fcff=pv_fcff, pv_tv=pv_tv, nonop=nonop, equity=eq, fcff=fcff, nopat=nopat, reinv=reinv,
                 rev=rev, margins=margins, s2c=s2c, wacc_T=wacc_T, g=g, roic_T=roic_T, rr=rr, disc=disc,
                 g_high=g_high, m_target=m_target, nopat11=nopat11, tv=tv)
+
+
+def spearmanr(a, b):
+    a, b = np.asarray(a), np.asarray(b); m = np.isfinite(a) & np.isfinite(b)
+    return round(pd.Series(a[m]).rank().corr(pd.Series(b[m]).rank()), 3)
