@@ -1,0 +1,129 @@
+# Macro, Country and Industry Top-Down Tools for a Global 1-Year-Cycle Investor (as of Dec 2026)
+
+Research notes for the "Asymmetric 30 percent return framework." Scope: country valuation (CAPE), country value and momentum, buying after crashes, macro regimes, industry and sector signals, thematic investing, and current valuations as of December 2026.
+
+Method caveat: several primary-source hosts could not be fetched from this research environment because they are blocked by its network settings: siblisresearch.com, nber.org, gmo.com and theideafarm.com. Many figures below therefore come from search-engine summaries of primary or secondary sources and are flagged as such. Treat numbers marked "secondary" as needing verification before publication. Throughout, (E) marks empirical evidence and (O) marks practitioner opinion or forecast.
+
+## Q1. Which top-down signals have real predictive power at 1 year, and which at 3-5+ years?
+
+### Takeaway
+Country valuation (CAPE) is a meaningful predictor of 10-15 year returns, explaining about half the variance in developed markets, but it is weak and fragile at 1 year. Momentum, at country and industry level, is the main top-down signal with documented short-horizon (months to 1 year) power. A value-plus-momentum blend beats either signal alone because the two are negatively correlated. Macro variables such as GDP growth and yield-curve inversions have little or no reliable 12-month predictive power for equity returns.
+
+### Cited Findings
+**Country CAPE: long-horizon power (E)**
+- Keimling (StarCapital, Jan 2016, "Predicting Stock Market Returns Using the Shiller CAPE — An Improvement Towards Traditional Value Indicators?"): country CAPE explained about 48% of subsequent 10-15 year returns across developed markets (secondary summary). The R² reportedly varies widely by country: Japan ~90%, UK ~86%, US ~82% since 1970 (46% since 1881), Canada ~1% — [Monevator](https://monevator.com/cape-ratio-by-country/); [The Idea Farm summary](https://theideafarm.com/markets/predicting-stock-market-returns-using-the-shiller-cape/)
+- CXO Advisory's critique of the same paper: explanatory power swings a lot when specific countries are excluded, which "emphasize[s] fragility of findings." The sample is also short for independent 10-year observations — [CXO Advisory](https://cxoadvisory.com/fundamental-valuation/comparing-cape-to-other-stock-market-valuation-ratios)
+- Keimling's end-2015 forecasts of 10-15 year real returns: global 6.3%, Europe 4.5%, EM 7.4%, US 8.9% (O; forecast). Note that the US then went on to outperform strongly. This is a reminder that a 10-15 year CAPE forecast can be wrong in rank order for a decade — [CXO Advisory](https://www.cxoadvisory.com/?p=28258)
+- Advisor Perspectives (2021) and Klement/Dettmann (CAIA AIAR 2015) also examine whether CAPE forecasts country returns. Both find usefulness at long horizons and noise in the short run — [Advisor Perspectives](https://www.advisorperspectives.com/articles/2021/03/15/is-the-cape-10-useful-in-forecasting-country-returns); [CAIA](https://caia.org/sites/default/files/AIAR_Spring_2015-01_CAPE_KlementDettmann.pdf)
+
+**Country CAPE as a selection rule: Faber "Global Value" (E, backtest)**
+- An equal-weighted basket of the cheapest 25% of countries by CAPE, rebalanced annually, returned about 16.9%/yr from 1980 to 2013, versus 10.6% for the most expensive group (secondary, Irish Times). InvestorPlace reports 15.9%-17.6%/yr for variants versus 9.6% for MSCI EAFE over the same period. The universe grew from ~10 to ~44 countries, and returns are gross of costs — [Irish Times](https://www.irishtimes.com/business/personal-finance/value-means-buying-the-ugly-ducklings-not-the-darlings-1.1768989); [InvestorPlace](https://investorplace.com/2014/03/meb-faber-global-value-gval/); [CXO Advisory notes on Global Value](https://www.cxoadvisory.com/fundamental-valuation/a-few-notes-on-global-value)
+- Markets at extreme valuations (top ~4% of CAPE readings) averaged only ~1.2%/yr real over the following 10 years (secondary) — [Irish Times](https://www.irishtimes.com/business/personal-finance/value-means-buying-the-ugly-ducklings-not-the-darlings-1.1768989); [GuruFocus: Global Value — Valuation Extremes](https://www.gurufocus.com/news/1049340)
+- A separate test of relative PE10 found that the cheapest third outperformed by ~4-7%/yr over 1980-2011 — [CXO Advisory](https://www.cxoadvisory.com/fundamental-valuation/trading-country-stock-markets-based-on-relative-pe10/)
+
+**Value plus momentum across country indices (E)**
+- Asness, Moskowitz and Pedersen (Journal of Finance 2013), "Value and Momentum Everywhere": consistent value and momentum premia across eight asset classes, including country equity index futures. Value and momentum are negatively correlated within and across asset classes. In every market an equal-weighted 50/50 combination has a higher Sharpe ratio than either strategy alone — [Paper (NYU)](https://pages.stern.nyu.edu/~lpederse/papers/ValMomEverywhere.pdf); [Chicago Booth Review](https://www.chicagobooth.edu/review/better-bet); [AQR data](https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Portfolios-Monthly?aqrPDF=1)
+- Implication for a 1-year investor: momentum is a 3-12 month lookback signal and is the horizon-appropriate complement to slow-moving value. Exact country-index Sharpe ratios were not retrieved (see Gaps).
+
+**Industry momentum (E)**
+- Moskowitz and Grinblatt (JF 1999), "Do Industries Explain Momentum?": buying past-winning industries and selling past losers is highly profitable even after controlling for size, B/M and individual-stock momentum. Individual-stock momentum is "significantly less profitable" once industry momentum is controlled for — [RePEc](https://ideas.repec.org/a/bla/jfinan/v54y1999i4p1249-1290.html)
+- Pushback: Grundy and Martin (2001) question the result. Hoberg and Phillips (JFQA) find that only idiosyncratic shocks transmit slowly and generate industry momentum. Later factor-momentum work finds that momentum in industry-neutral factors spans industry momentum — [Hoberg-Phillips text-based industry momentum](https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/6E04891A7AD30C24C21CBDE37EC06BF4/S0022109018000479a.pdf/textbased_industry_momentum.pdf); [Springer, "momentum everywhere" review](https://link.springer.com/10.1007/s11408-022-00417-8)
+
+**Macro signals at 1 year: mostly weak (E)**
+- Yield curve: Dimensional examined 14 inversions across five developed markets. In 10 of the 14, equity returns were positive 36 months later, and inversions did not reliably predict downturns. A 2024 S&P 500 study found returns were lowest when the curve was inverted, but its most robust predictability was only 1-2 months ahead — [Dimensional](https://www.dimensional.com/us-en/insights/the-flat-out-truth); [Hrčak study](https://hrcak.srce.hr/file/472548)
+- The term spread predicts recession probability and the business-cycle variation in the equity premium better than benchmarks at 1-12 months. That is not the same as a tradeable 12-month return rule — [CEPR/VoxEU](https://cepr.org/voxeu/columns/equity-premium-predictability-over-business-cycle)
+- GDP growth: see Q2. It does not predict country returns.
+
+### Inferences
+- At the 1-year horizon, signals ranked by evidence: (1) price momentum (country and industry, 6-12 months), (2) value combined with momentum, (3) extreme-cheapness plus a catalyst or crisis, where cheapness raises the payoff and the catalyst handles timing. CAPE alone is a 5-15 year tool. Using it to pick 1-year winners is low-R², high-variance.
+- At 3-5 years, valuation starts to dominate: cheap-country baskets historically outperformed by roughly 4-7%/yr, and extremely expensive markets returned near zero real over the following decade.
+- Value and momentum are negatively correlated, so a 1-year investor should prefer "cheap and starting to rise" countries and sectors over "cheap and still falling" ones.
+
+### Gaps
+- Faber's own decile tables and exact AMP country-index Sharpe ratios were not retrieved, because the primary PDFs were blocked or not surfaced.
+- I found no clean published 1-year R² for country CAPE. The literature consensus is "low," but I could not cite a specific figure.
+
+## Q2. Does macro forecasting help selection? How should a 1-year investor use macro?
+
+### Takeaway
+Use macro as a risk overlay and an entry-timing trigger, not as a selection engine. Fast-growing economies do not deliver higher stock returns, and the cross-country correlation between GDP growth and stock returns is zero to negative. The strongest macro-linked edge is contrarian: buying risky equities (especially small, cheap, levered stocks) when credit spreads blow out.
+
+### Cited Findings
+- Ritter (2005, Pacific-Basin Finance Journal), "Economic Growth and Equity Returns": the cross-country correlation between real stock returns and per-capita GDP growth over 1900-2002 is negative. Secondary sources cite about -0.37 to -0.41 (coefficient text garbled in snippets; verify). Stock returns depend on firm-level performance and dilution, not economy-wide growth. High-growth countries are not good investments unless valuations are low — [Ritter 2005 PDF](https://site.warrington.ufl.edu/ritter/files/2015/04/Economic-growth-and-equity-returns-2005.pdf)
+- Ritter's follow-up (2012, cited in commentary): the correlation is about zero for 19 developed countries from 1970 to 2012. Another analysis of 41 countries from 1988 to 2015 found a weak negative correlation that turned weakly positive excluding China — [Alpha Architect 2015](https://alphaarchitect.com/turn-off-your-chief-economist-gdp-growth-doesnt-predict-stock-returns/); [Alpha Architect 2014](https://alphaarchitect.com/2014/01/finance-mythbuster-economic-growth-doesnt-help-investors/); [Morningstar](https://www.morningstar.com/funds/economic-growth-great-everyone-investors)
+- Verdad: Chingono and Rasmussen's paper on leveraged small value finds a positive interaction between leverage and value at the company level. Their ranking favors small, cheap, levered firms that are paying down debt and improving asset turnover. One summary reports 25.1%/yr from 1965 to 2013 for leverage-tilted small value (secondary; unverified) — [Idea Farm summary](https://theideafarm.com/markets/leveraged-small-value-equities/); [Naked Capitalism hosted PDF "Beating PE Returns with Leveraged Small Equity"](https://www.nakedcapitalism.com/wp-content/uploads/2015/08/Beating-PE-Returns-with-Leveraged-Small-Equity.pdf)
+- Verdad crisis investing, as summarized by The Idea Farm: in every major US crisis since 1970, when high-yield spreads exceeded about 6.5%, forward returns to high yield and small-cap value rose meaningfully. Small-cap value delivered the strongest rebounds. The threshold is secondhand and needs verification — [Idea Farm: Crisis Investing](https://theideafarm.com/portfolio-management/crisis-investing-how-to-maximize-return-during-market-panics/)
+- HY spreads above 1,000bp are rare but recurring episodes (CFA Institute blog, 2025) — [CFA Enterprising Investor](https://blogs.cfainstitute.org/investor/2025/06/02/think-weve-seen-the-last-1000-bps-high-yield-spread-think-again)
+
+### Inferences
+- Practical overlay: (a) do not pick countries for GDP growth (India and China are examples where growth did not equal returns); (b) treat a credit-spread spike (US HY above ~6.5% OAS, or local equivalents) as a "raise risk" trigger for small, cheap, levered equities, which historically produce the 30%+ rebounds; (c) treat yield-curve inversions as recession-probability information, not a sell signal.
+- For selection, macro matters mostly through valuation: pessimistic macro narratives depress multiples, and that sets up the asymmetry.
+
+### Gaps
+- I could not fetch the primary Verdad documents to verify the 6.5% threshold, the forward-return magnitudes or the 25.1% figure.
+- I did not obtain global liquidity / M2 evidence for 1-year country returns.
+
+## Q3. Buying after crises, and the frequency of 30%+ returns in cheap-country baskets
+
+### Takeaway
+After multi-year drawdowns, country markets historically bounced on average: backtests on AQR country data report a ~30% average bounce after three straight down years. Famous crisis recoveries (Greece 2019, Argentina) show 40%+ single-year gains, but the distribution is fat-tailed in both directions. Russia is a reminder of permanent loss through expropriation or non-investability. I found no published frequency count of 30%+ years for cheap-country baskets.
+
+### Cited Findings
+- Faber's observation, via a Systematic Investor blog backtest on AQR country data: a country down 1, 2 or 3 years in a row historically bounced in the next 1-2 years. Average bounces were about 15% after 1 down year, ~20% after 2 and ~30% after 3. These are the blogger's figures, not Faber's own tables — [Systematic Investor](https://systematicinvestor.github.io/Country-Seasonality)
+- Faber's *Global Value* also proposes using maximum drawdown (how far a market has already fallen) to find opportunities — [GuruFocus](https://www.gurufocus.com/news/1049340)
+- Counter-evidence: an IESE working paper (Estrada, 2026, US data) finds little support for "buy the dip" rules. That paper is US-only, not a country test — [IESE](https://blog.iese.edu/jestrada/files/2026/06/BTD-USA.pdf)
+- EM mean reversion: a practitioner who tracks buying the worst-performing EM countries publishes yearly results (2024 update) — [Martin Schwoerer Substack](https://martinschwoerer.substack.com/p/emerging-markets-mean-reversion-results); [A Wealth of Common Sense: Buying EM during a disaster](https://awealthofcommonsense.com/2018/08/buying-emerging-markets-after-a-disaster/)
+- Greece: the market lost more than 90% in the crisis, then was the world's best market in 2019, up ~45% YTD by mid-year — [Bloomberg June 2019](https://www.bloomberg.com/news/articles/2019-06-13/greece-world-s-best-stock-market-touts-turnaround-from-crisis); [Bloomberg Nov 2019](https://www.bloomberg.com/news/articles/2019-11-27/the-world-s-top-market-by-far-rebuilds-from-crisis-taking-stock-k3gywx5j). Greek stocks against the Nasdaq 100 over 2021-2026 — [Euronews May 2026](https://www.euronews.com/business/2026/05/19/greek-stocks-vs-nasdaq-100-which-market-won-in-the-last-5-years). Greece also rallied as the world's best market in 2013 — [Bloomberg 2013](https://www.bloomberg.com/news/2013-10-31/greek-recovery-makes-stocks-world-s-best-as-paulson-buys.html)
+- Argentina: "the ever-emerging market," with repeated booms and busts — [Global Financial Data](https://globalfinancialdata.com/argentina-the-ever-emerging-market); Argentine stocks rallying despite crises — [Yahoo/Reuters](https://ca.finance.yahoo.com/news/caveat-emptor-argentine-stocks-soar-061810967.html)
+
+### Inferences
+- The "3 down years" rule plus cheap CAPE is a plausible asymmetric screen. The average bounce (~30%) is in the target zone, but the average hides wide dispersion. Position sizing across several crisis markets is essential, given Russia 2022 (foreign holders frozen out) and multi-year value traps (Greece 2010-2016 kept falling after looking cheap).
+- Cheapness plus a visible political or policy turn (Greece post-2015 normalization, Argentina 2023 Milei election) has historically been the timing catalyst. That is consistent with combining value and momentum.
+
+### Gaps
+- No source found for: (a) the historical frequency of 30%+ calendar-year returns for a cheapest-quartile CAPE basket; (b) systematic emerging-vs-frontier return distributions (skew, kurtosis); (c) Sri Lanka 2022-2024 and Turkey post-2023 recovery magnitudes. These need MSCI or DMS data.
+
+## Q4. Industry/sector: capital cycle, commodities, themes and thematic ETFs
+
+### Takeaway
+The supply side matters more than the demand story. Asset growth and heavy capex predict low future returns, which is Marathon's capital cycle and is consistent with the academic asset-growth anomaly. Thematic ETFs, the packaged form of "secular trend" investing, systematically underperform after launch because they buy already-hyped, overvalued stocks.
+
+### Cited Findings
+- Marathon's *Capital Returns* (ed. Chancellor) argues that returns depend on changes in capital employed within an industry: invest where capex is shrinking and competition is consolidating. The book cites Société Générale research showing that stock returns from 1990 to 2015 were nearly perfectly inversely correlated with asset growth — [Advisor Perspectives](https://www.advisorperspectives.com/articles/2016/04/26/what-capital-cycles-mean-for-investment-performance); [GuruFocus](https://www.gurufocus.com/news/408414/marathon-asset-management-and-the-importance-of-the-capital-cycle)
+- CFA Institute FAJ review: the book's claims are backed by academic work showing the negative effect of investment and asset growth on future returns. The capital-cycle evidence itself is mostly practitioner material, not peer-reviewed (O, with E support) — [CFA Institute](https://rpc.cfainstitute.org/research/financial-analysts-journal/2016/capital-returns-investing-through-the-capital-cycle)
+- Ben-David, Franzoni, Kim and Moussawi, "Competition for Attention in the ETF Space" (Review of Financial Studies 2023; NBER w28369): new specialized and thematic ETFs hold attention-grabbing stocks with high past returns, media exposure and sentiment. Those stocks are overvalued and underperform after launch as the hype fades. The funds are favored by unsophisticated retail investors. Specialized ETFs are ~20% of the ETF market but generate ~1/3 of industry fee revenue. The authors call the funds "a financial innovation gone awry" — [NBER](https://nber.org/papers/w28369); [USI](https://www.usi.ch/en/feeds/15448); [Phys.org](https://phys.org/news/2022-08-popular-investment-fund-money.pdf); [FT reprint](https://people.lu.usi.ch/franzonf/From%20marijuana%20to%20the%20metaverse_%20specialised%20ETFs%20underperform%20_%20Financial%20Times.pdf)
+- The commonly quoted "~30% risk-adjusted underperformance over 5 years" for specialized ETFs could not be confirmed from accessible text. Verify it in the RFS paper.
+
+### Inferences
+- For AI, electrification and similar themes: the evidence says the theme being real does not make the stocks a good buy. The capital cycle predicts that sectors attracting massive capex (AI data centers in 2024-2026) will see lower future returns for capital providers. Underinvested "boring" suppliers or post-bust sectors (e.g., commodity producers after capex cuts) are the asymmetric side.
+- Industry momentum (Q1) offers a 1-year timing tool for sector tilts. Combining it with capital-cycle discipline (falling capex, consolidation) parallels the value-plus-momentum blend at country level.
+
+### Gaps
+- No quantitative backtest of commodity-cycle timing (e.g., buying miners after capex troughs) was retrieved.
+- No evidence was retrieved on India's structural growth thesis translating into excess returns; Ritter's finding argues against assuming it.
+
+## Q5. Current state (Dec 2026): cheap vs. expensive markets and structural catalysts
+
+### Takeaway
+As of late 2026, the US (CAPE ~36-38, off a summer peak above 41) and Taiwan (CAPE ~39) are the expensive end. Turkey (~6), Hong Kong (~9), Indonesia (~8-9, near its all-time low), the Philippines (~10) and Brazil (~14) are the cheapest. Japan's TSE price-to-book reform and Korea's Value-Up program (now partly written into law) are the main governance catalysts. Korea's 2025-26 rally was concentrated in two memory-chip giants, so the catalyst has partly been priced. GMO's forecasts continue to favor EM value over US large caps (O).
+
+### Cited Findings
+- US Shiller CAPE, December 2026: YCharts 38.33 (Nov 38.37; a year earlier 39.59); GuruFocus 36.55 as of Dec 1; Motley Fool (Dec 10, 2026) ~38, down from a peak above 41 in summer 2026, against a long-run average of ~17.8 — [YCharts](https://ycharts.com/indicators/cyclically_adjusted_pe_ratio); [GuruFocus](https://www.gurufocus.com/economic_indicators/56/sp-500-shiller-cape-ratio); [Motley Fool](https://www.fool.com/investing/2026/12/10/the-stock-market-is-flashing-this-warning-for-only-the-6th-time-in-156-years-what-does-it-mean-for-your-investment-portfolio/); [Demokratis: CAPE above 40 for months in 2026](https://demokratis.co.id/en/sp500-cape-ratio-above-40)
+- Country CAPE, Siblis Research (Nov 2026, 28 markets, via search snippet): Taiwan 39.0 (most expensive); Turkey 6.0 (cheapest); Hong Kong 9.4; Philippines 10.2; Brazil 13.9. Siblis's Oct 2026 EM table shows the Philippines at 10.39 and Turkey at 6.04. The US, South Korea and Japan rank toward the expensive end of the cross-section — [Siblis CAPE by country](https://siblisresearch.com/data/cape-ratios-by-country/); [Siblis EM valuations](https://siblisresearch.com/data/emerging-markets-valuations/)
+- Portfolio Lab (2026): the cheapest markets cluster in emerging Asia and Latin America. Indonesia's CAPE of ~8.3-9.3 is about the cheapest in its history since 2001. Turkey has the lowest absolute CAPE but has always been cheap, so it is cheap relative to peers but not relative to its own history — [Portfolio Lab 2026](https://www.portfoliolab.app/blog/cheapest-expensive-stock-markets-2026); [Portfolio Lab tool](https://www.portfoliolab.app/tools/global-cape-valuations)
+- Values for Europe, Japan, China, India, Korea and Mexico individually were not retrievable from the blocked Siblis page. Directionally, India and Taiwan sit with the US as expensive markets, and Brazil, Turkey and Hong Kong/China as cheap (multiple 2026 sources) — [Fidelity International](https://www.fidelity.co.uk/markets-insights/markets/global/the-cheapest-stock-markets-in-the-world/); [Country ETF Tracker forward P/E](https://countryetftracker.com/GlobalValuations)
+- GMO 7-year forecasts (O): the Nov 2025 data cited by Morningstar showed US large caps at about -6% real/yr and EM value at +3.8% real. One unverified Nov 2026 source puts US large at about -2% real. GMO's 2026 PDFs (Jan, Mar, Aug, Sep 2026) exist, but I could not extract their figures. GMO's 2026 messaging continues to favor deep value and small caps — [Morningstar 2026 forecasts](https://www.morningstar.com/markets/experts-forecast-stock-bond-returns-2026-edition); [RankiaPro](https://rankiapro.com/en/insights/gmos-forecast-deep-value-small-caps-lead-low-return-world/); [GMO Sep 2026 PDF](https://www.gmo.com/globalassets/articles/gmo-7-year-asset-class-forecast/2026/gmo-7-year-asset-class-forecastsep26.pdf); [Finexus (unverified)](https://api.finexus.net/api/news/events/d82713ce-1bd5-4bca-a2c9-8bc438fe3e73/html)
+- DMS / UBS Global Investment Returns Yearbook 2026 (launched Mar 3, 2026; 35 markets, 1900-2025): USD 1 in US equities grew to USD 3,296 real by end-2025. The edition's themes are technology-innovation bubbles and geopolitical risk, and Japan, Canada, Germany and others lost world market-cap share to the US — [UBS summary PDF](https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf); [LBS](https://www.london.edu/news/ubs-global-investment-returns-yearbook-2026-history-risk-and-return-in-turbulent-times); [Cambridge Judge](https://www.jbs.cam.ac.uk/centres/ceam/research/investing-over-the-long-term/global-investment-returns/)
+- Japan TSE reform (from March 2023): it targets companies trading below 1x P/B. Commentary says buybacks are roughly 6x their level at the start of the reform decade, and the sub-1x PBR share of TOPIX500 has fallen to ~20%, the lowest since 2018 (secondary) — [Janus Henderson](https://www.janushenderson.com/en-cn/investor/article/corporate-governance-reforms-unlocking-shareholder-value-in-japan-and-south-korea/); [TheGatBull](https://thegatbull.com/korea-value-up-vs-japan-tse-reform/)
+- Korea Value-Up: AMRO (Mar 2026) reports the Korea Value-Up Index rose 89.4% in 2025, beating the KOSPI by 13.8pp. Companies announced KRW 20.1tn of buybacks and KRW 21.4tn of share cancellations through 2025. Samsung Electronics and SK Hynix accounted for about half of the KOSPI market-cap gain in 2025, so the rally was concentrated. The KOSPI first closed above 5,500 on Feb 12, 2026 — [AMRO Korea report](https://amro-asia.org/wp-content/uploads/2026/03/Korea-ACV-2025-SI-3.pdf); [Seoul Economic Daily / Bloomberg Jan 2026](https://en.sedaily.com/finance/2026/01/21/korean-stocks-still-cheap-different-from-japan-bloomberg)
+- Korea later amended its Commercial Act (fiduciary duty to shareholders), which goes further than Japan's comply-or-explain approach. Unverified blog claims cover record foreign net selling in H1 2026 (~KRW 148tn) and ~KRW 46tn of cancellations in H1 2026 — [TheGatBull](https://thegatbull.com/korea-value-up-one-year-japan-myth-bust/)
+
+### Inferences
+- Candidates for a 1-year asymmetric tilt, combining cheapness with a catalyst and/or momentum: Indonesia, Brazil, Hong Kong/China, Turkey (with high currency/inflation risk) and Philippines on valuation; Japan and Korea mid/small caps on governance catalysts (Korea's index-level CAPE is no longer cheap after the 2025-26 rally). US large caps and Taiwan are the expensive end. By historical CAPE evidence they have lower long-run expected returns, but CAPE gives little 1-year timing signal.
+- Hong Kong (~9) and Indonesia (near record-low CAPE) fit the Faber "cheapest quartile, near historic lows" profile. Momentum confirmation should be checked before acting.
+
+### Gaps
+- Exact Dec 2026 CAPE for Europe, Japan, China, India, Korea and Mexico (Siblis page blocked).
+- GMO Sep/Nov 2026 forecast numbers (gmo.com blocked).
+- MSCI EM and frontier 2026 YTD returns (not found).
+- TSE and Korea Exchange official 2026 buyback and PBR statistics (not found; secondary sources only).
