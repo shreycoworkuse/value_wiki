@@ -1,0 +1,71 @@
+== one-at-a-time from UNTUNED (all 1240 rows unless noted) ==
+                                         all_med_abs  all_bias    w25  floored  train   test  nonutil_med_abs  test_bias
+U0 untuned (baseline)                          0.535    -0.384  0.265     69.0  0.538  0.533            0.550     -0.354
+T0 tuned (repo)                                0.447    -0.216  0.310     31.0  0.394  0.501            0.459     -0.228
+U1 hold effective tax (tax_conv off)           0.475    -0.293  0.289     62.0  0.449  0.486            0.486     -0.272
+U2 ROIC_T = WACC_T + 50% current excess        0.496    -0.305  0.291     69.0  0.509  0.489            0.513     -0.279
+U3 ROIC_T = current ROIC (no fade)             0.480    -0.274  0.298     69.0  0.487  0.476            0.493     -0.248
+U4 terminal g = rf+1pp (ROIC_T=WACC)           0.552    -0.376  0.249     69.0  0.563  0.545            0.550     -0.349
+U5 terminal g = rf+1pp, ROIC_T=current         0.480    -0.184  0.285     68.0  0.473  0.484            0.478     -0.150
+U6 S2C = max(firm, industry)                   0.498    -0.354  0.277     49.0  0.489  0.503            0.514     -0.343
+U7 S2C floor: marginal ROIC >= WACC_T          0.525    -0.366  0.272     44.0  0.529  0.522            0.535     -0.343
+U8 refiners: firm S2C (mapping fix)            0.525    -0.368  0.267     57.0  0.538  0.515            0.537     -0.347
+U9 target margin 50/50 industry                0.565    -0.466  0.234     41.0  0.539  0.576            0.578     -0.462
+U10 50/50 only if below industry               0.488    -0.332  0.278     35.0  0.464  0.518            0.515     -0.307
+U11 cyclical normalisation off                 0.519    -0.366  0.263     65.0  0.529  0.515            0.533     -0.340
+U12 growth 50/50 hist & rf                     0.531    -0.450  0.257     63.0  0.560  0.517            0.547     -0.432
+U13 15-yr horizon (5 high + 10 fade)           0.523    -0.308  0.278     81.0  0.525  0.521            0.536     -0.283
+U14 15-yr horizon (10 high + 5 fade)           0.551    -0.302  0.265     85.0  0.552  0.547            0.571     -0.257
+U15 WACC -1pp (initial & terminal)             0.446    -0.205  0.323     60.0  0.443  0.452            0.460     -0.172
+U16 terminal WACC = firm WACC                  0.505    -0.336  0.288     66.0  0.499  0.508            0.523     -0.310
+
+== cumulative build (order matters; in-sample) ==
+                             all_med_abs  all_bias    w25  floored  train   test  nonutil_med_abs  test_bias
+untuned                            0.535    -0.384  0.265     69.0  0.538  0.533            0.550     -0.354
++ hold effective tax               0.475    -0.293  0.289     62.0  0.449  0.486            0.486     -0.272
++ S2C floor (mROIC>=WACC_T)        0.461    -0.282  0.294     40.0  0.441  0.475            0.473     -0.257
++ refiner S2C fix                  0.461    -0.282  0.294     40.0  0.443  0.475            0.474     -0.257
++ ROIC_T keeps 50% excess          0.454    -0.194  0.301     40.0  0.437  0.464            0.460     -0.172
++ cyclical norm off                0.447    -0.175  0.315     40.0  0.437  0.461            0.457     -0.148
++ 15-yr horizon                    0.461    -0.136  0.317     40.0  0.444  0.476            0.474     -0.120
++ ROIC_T = current ROIC            0.459    -0.119  0.313     40.0  0.433  0.474            0.467     -0.096
+
+== package and leave-one-out ==
+                                                               all_med_abs  all_bias    w25  floored  train   test  nonutil_med_abs  test_bias
+REC (tax hold, ROIC_T 50%, mROIC floor, refiner fix, cyc off)        0.447    -0.175  0.315     40.0  0.437  0.461            0.457     -0.148
+  - without tax hold                                                 0.480    -0.279  0.299     44.0  0.486  0.471            0.489     -0.252
+  - without ROIC_T 50%                                               0.461    -0.259  0.307     40.0  0.441  0.480            0.475     -0.229
+  - without mROIC floor                                              0.452    -0.175  0.314     49.0  0.437  0.461            0.460     -0.148
+  - without refiner fix                                              0.446    -0.174  0.315     40.0  0.437  0.459            0.457     -0.148
+  - with cyc norm on                                                 0.454    -0.194  0.301     40.0  0.437  0.464            0.460     -0.172
+  + S2C max(firm,ind)                                                0.446    -0.166  0.326     40.0  0.406  0.466            0.455     -0.148
+  + 50/50 margin if below industry                                   0.419    -0.113  0.327     26.0  0.375  0.452            0.428     -0.107
+  + tuned margin rule 50/50 for all                                  0.449    -0.235  0.304     29.0  0.399  0.498            0.461     -0.235
+
+== perfect-foresight attribution (rows with 3y realized data, n=922) ==
+                                                                n  med_abs   bias     sd    iqr
+untuned: as forecast                                        922.0    0.526 -0.369  0.750  0.866
+untuned: oracle growth yrs1-5 (realized 3y CAGR)            922.0    0.536 -0.414  0.768  0.883
+untuned: oracle target margin (realized yrs1-3)             922.0    0.478 -0.366  0.716  0.773
+untuned: oracle growth + margin                             922.0    0.495 -0.387  0.766  0.832
+untuned: oracle growth + margin + ROIC_T=realized ROIC      922.0    0.455 -0.288  0.784  0.821
+REC package: as forecast                                    922.0    0.432 -0.165  0.754  0.792
+REC package: oracle growth yrs1-5 (realized 3y CAGR)        922.0    0.403 -0.192  0.755  0.844
+REC package: oracle target margin (realized yrs1-3)         922.0    0.399 -0.166  0.745  0.749
+REC package: oracle growth + margin                         922.0    0.399 -0.178  0.757  0.800
+REC package: oracle growth + margin + ROIC_T=realized ROIC  922.0    0.392 -0.155  0.762  0.817
+
+REC package: bias-demeaned med|le| (all rows) = 0.426
+untuned: bias-demeaned med|le| (all rows) = 0.440
+REC by sector:
+                    n  unt_abs  rec_abs  unt_bias  rec_bias
+sector                                                     
+Communication      94    0.415    0.490    -0.256    -0.102
+Consumer Disc.    156    0.586    0.466    -0.572    -0.352
+Consumer Staples  175    0.616    0.456    -0.616    -0.420
+Energy            129    0.875    0.766    -0.511    -0.146
+Health Care       187    0.558    0.462    -0.307    -0.093
+Industrials       156    0.461    0.312    -0.432    -0.231
+Materials          79    0.816    0.467    -0.705    -0.359
+Technology        192    0.406    0.410    -0.239    -0.022
+Utilities          72    0.272    0.272     0.198     0.198

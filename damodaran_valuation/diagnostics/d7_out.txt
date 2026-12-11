@@ -1,0 +1,24 @@
+untuned n=1099 sd=0.715 {'ticker FE R2': np.float64(0.368), 'year FE R2': np.float64(0.061), 'sector FE R2': np.float64(0.047), 'ticker+year FE R2': np.float64(0.438), 'chars R2 (roic,margin,g_hist,wacc,t_eff,log mcap)': np.float64(0.177)}
+   coefs const,roic,margin,g_hist,wacc,t_eff,logmcap: [ 0.361  0.749  1.278  1.649 -4.604  0.208 -0.039]
+   median market EV/NOPAT 21.0; spearman(EV/NOPAT, log err) -0.710; spearman(roic, log err) 0.328
+REC n=1128 sd=0.781 {'ticker FE R2': np.float64(0.379), 'year FE R2': np.float64(0.057), 'sector FE R2': np.float64(0.045), 'ticker+year FE R2': np.float64(0.438), 'chars R2 (roic,margin,g_hist,wacc,t_eff,log mcap)': np.float64(0.277)}
+   coefs const,roic,margin,g_hist,wacc,t_eff,logmcap: [ 2.684  1.162  1.755  2.097 -6.992 -0.526 -0.118]
+   median market EV/NOPAT 21.0; spearman(EV/NOPAT, log err) -0.769; spearman(roic, log err) 0.430
+       bias     rf    erp
+year                     
+2012 -0.214  0.017  0.060
+2013 -0.394  0.025  0.058
+2014 -0.345  0.025  0.050
+2015 -0.441  0.023  0.058
+2016 -0.599  0.015  0.061
+2017 -0.694  0.023  0.057
+2018 -0.427  0.028  0.051
+2019 -0.545  0.020  0.060
+2020 -0.224  0.007  0.052
+2021 -0.348  0.014  0.047
+2022 -0.114  0.030  0.042
+2023 -0.807  0.038  0.059
+corr(year bias, rf) -0.38 corr(year bias, erp) -0.61
+EV/NOPAT market: p10 11.5 p50 21.3 p90 39.7 | model untuned: p10 9.8 p50 14.6 p90 24.5
+IQR of log multiple: market 0.57 model 0.41; spearman(market mult, model mult) 0.069
+untuned TV multiple of NOPAT_11 = 1/WACC_T: median 12.6

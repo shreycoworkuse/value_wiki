@@ -1,0 +1,18 @@
+EBIT period older than revenue period by >100 days: 29 rows; {'JNJ': 8, 'IP': 7, 'TJX': 6, 'TGT': 5, 'SHW': 2, 'BIIB': 1}
+  median untuned log err on those: -0.31
+ebit_src fallback rows (pretax+interest / NI+tax+int): 213 {'IBM': 12, 'ADP': 12, 'NKE': 12, 'ROST': 12, 'PFE': 12, 'MRK': 12, 'BMY': 12, 'LLY': 12, 'HON': 12, 'EMR': 12, 'XOM': 12, 'CVX': 12, 'COP': 12, 'OXY': 12, 'NUE': 12, 'PSX': 11, 'NEM': 9, 'LOW': 5, 'SLB': 4, 'HSY': 3}
+  of which margin_hist NaN (no EBIT history): 213
+
+rows where growth > rf+1pp but marginal ROIC on new capital (margin*(1-t)*S2C) < WACC: 72 of 1168
+  value-destroying growth   n=  72 bias -4.605 med|le| 4.605 tuned bias -0.089 med|le| 1.308  share floored 0.57
+  others                    n=1096 bias -0.386 med|le| 0.522 tuned bias -0.254 med|le| 0.437  share floored 0.03
+explicit-period marginal ROIC median 0.178 vs current ROIC median 0.148 vs WACC 0.073
+share of rows with marginal ROIC < WACC: 0.134
+firm s2c / industry s2c median: 0.871
+
+floored rows (V<=1% mcap): 69 -> PV(yrs1-10)<0: 44  TV<0: 3  op assets < net debt: 68
+share of floored rows that are 'value-destroying growth': 0.59
+non-utility med|le| all 0.550, excluding floored 0.518; bias all -0.436 excl -0.378
+
+refiners (mapped to 'Oil/Gas Distribution'): industry S2C median 0.56 vs firm S2C 3.54; ind margin 0.152 vs firm 0.041; untuned bias -0.80 tuned +1.50
+rows with t_eff==0 (tax benefit): 57 bias -0.57
