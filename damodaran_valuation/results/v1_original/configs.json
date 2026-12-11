@@ -1,0 +1,34 @@
+{
+ "untuned": {
+  "g_weight": 1.0,
+  "g_cap": 0.25,
+  "hg_years": 5,
+  "m_weight": 1.0,
+  "m_hist": 0.0,
+  "m_conv": 5,
+  "s2c": "industry",
+  "roic_k": 0.0,
+  "tax_conv": true,
+  "term_wacc": "mature",
+  "g_add": 0.0,
+  "cyc_norm": true,
+  "util_ddm": true
+ },
+ "tuned": {
+  "g_weight": 1.0,
+  "g_cap": 0.25,
+  "hg_years": 5,
+  "m_weight": 0.5,
+  "m_hist": 0.0,
+  "m_conv": 5,
+  "s2c": "max",
+  "roic_k": 0.5,
+  "tax_conv": false,
+  "term_wacc": "mature",
+  "g_add": 0.0,
+  "cyc_norm": false,
+  "util_ddm": true
+ },
+ "untuned_train_ic": -0.07707174225563404,
+ "grid_size": 144
+}

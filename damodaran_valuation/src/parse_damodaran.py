@@ -65,7 +65,7 @@ def pick(df, candidates):
 
 def main():
     rows = []
-    for yy in range(11, 23):  # data years 2012-2023 (valuation dates 2012-2023)
+    for yy in range(11, 26):  # data years 2012-2026 (valuation dates 2012-2026)
         data_year = 2000 + yy + 1
         merged = None
         for fam, specs in COLS.items():

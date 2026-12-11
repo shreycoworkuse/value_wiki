@@ -67,8 +67,16 @@ TAGS = {
     "equity": ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"],
     "minority": ["MinorityInterest"],
     "equity_inv": ["EquityMethodInvestments", "LongTermInvestmentsAndReceivablesNet"],
+    # non-recurring write-downs inside operating income (v2: added back)
+    "impair": ["AssetImpairmentCharges", "GoodwillAndIntangibleAssetImpairment", "GoodwillImpairmentLoss",
+               "ImpairmentOfLongLivedAssetsHeldForUse", "ImpairmentOfOilAndGasProperties",
+               "ImpairmentOfIntangibleAssetsExcludingGoodwill", ],
 }
-FLOW = {"revenue", "ebit", "pretax", "tax", "interest", "rnd", "dna", "capex", "net_income", "dividends"}
+FLOW = {"revenue", "ebit", "pretax", "tax", "interest", "rnd", "dna", "capex", "net_income", "dividends",
+        "impair"}
+# v2 data fix: income-statement items must describe the same period as revenue
+# (the audit found EBIT facts reused for years, e.g. JNJ FY2015 EBIT in 2016-23)
+SAME_PERIOD = {"ebit", "pretax", "tax", "interest", "net_income", "impair"}
 
 
 def _d(s):
@@ -137,7 +145,7 @@ class Facts:
                 days = (_d(e) - _d(s)).days
                 if not 350 <= days <= 380:
                     continue
-                if key == "revenue":
+                if key in ("revenue", "impair"):
                     if tag == "OilAndGasRevenue":
                         oil[e] = float(v)
                     merged[e] = max(merged.get(e, -np.inf), float(v))
@@ -182,6 +190,8 @@ class Facts:
             # otherwise the largest revenue tag is the total (others are parts)
             oil = [c for c in same if c[3] == "OilAndGasRevenue"]
             pick = oil[0] if oil else max(same, key=lambda c: c[2])
+        elif key == "impair":
+            pick = max(same, key=lambda c: c[2])
         else:
             pick = max(same, key=lambda c: c[1])  # tag priority
         return pick[2], pick[0]
@@ -333,8 +343,20 @@ def build():
                     r[k], r[k + "_end"] = F.ttm(k, vd)
                 else:
                     r[k], r[k + "_end"] = F.instant(k, vd)
+            # same-period guard (v2): drop income-statement facts that are more
+            # than ~one quarter older than the revenue period
+            if r["revenue_end"] is not None:
+                for k in SAME_PERIOD:
+                    if r[k + "_end"] is not None and (_d(r["revenue_end"]) - _d(r[k + "_end"])).days > 100:
+                        r[k], r[k + "_end"] = np.nan, None
             # operating income fallback: pretax + interest, else net income + tax + interest
             r["ebit_src"] = "OperatingIncomeLoss"
+            # mis-tagged operating income (TJX FY2012 reports +/-$16.6M): near-zero
+            # EBIT while pretax + interest says a solidly profitable firm
+            if not (np.isnan(r["ebit"]) or np.isnan(r["pretax"]) or np.isnan(r["revenue"])):
+                pti = r["pretax"] + (0.0 if np.isnan(r["interest"]) else r["interest"])
+                if abs(r["ebit"]) < 0.01 * r["revenue"] and pti > 0.05 * r["revenue"]:
+                    r["ebit"] = np.nan
             if np.isnan(r["ebit"]):
                 intr = 0.0 if np.isnan(r["interest"]) else r["interest"]
                 if not np.isnan(r["pretax"]):
@@ -349,7 +371,17 @@ def build():
                 dropped.append({"ticker": t, "date": vd, "reason": f"stale financials ({r['revenue_end']})"})
                 continue
             r["rev_hist"] = json.dumps(F.annual_history("revenue", vd, 6))
-            r["ebit_hist"] = json.dumps(F.annual_history("ebit", vd, 6))
+            # EBIT history from the same fallback chain as TTM EBIT (v2), so
+            # firms without the OperatingIncomeLoss tag still get a margin history
+            eh = F.annual_history("ebit", vd, 6)
+            pt, it = F.annual_history("pretax", vd, 8), F.annual_history("interest", vd, 8)
+            for e in F.annual_history("revenue", vd, 6):
+                if e not in eh and e in pt:
+                    eh[e] = pt[e] + it.get(e, 0.0)
+            r["ebit_hist"] = json.dumps(dict(sorted(eh.items())))
+            r["impair_hist"] = json.dumps(F.annual_history("impair", vd, 8))
+            r["tax_hist"] = json.dumps(F.annual_history("tax", vd, 4))
+            r["pretax_hist"] = json.dumps(F.annual_history("pretax", vd, 4))
             r["rnd_hist"] = json.dumps(F.annual_history("rnd", vd, 11))
             sh, sh_end, sh_src = F.shares(vd)
             imp, imp_end = F.eps_implied_shares(vd)

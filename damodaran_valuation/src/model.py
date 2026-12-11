@@ -97,6 +97,43 @@ def _avg_margin(rev_json, ebit_json, n=5):
     return float(np.mean([e[k] / r[k] for k in ks]))
 
 
+def _median_growth(hist_json, years=5):
+    """Median of the last `years` annual revenue growth rates (v2). Robust to a
+    single acquisition jump or spin-off drop, unlike the end-to-end CAGR."""
+    h = json.loads(hist_json) if isinstance(hist_json, str) else {}
+    vals = [v for _, v in sorted(h.items())][-(years + 1):]
+    g = [b / a - 1 for a, b in zip(vals[:-1], vals[1:]) if a > 0 and b > 0]
+    return float(np.median(g)) if len(g) >= 2 else np.nan
+
+
+def _avg_margin_ximp(rev_json, ebit_json, imp_json, n=5):
+    """5-yr average operating margin with impairment charges added back (v2)."""
+    r = json.loads(rev_json) if isinstance(rev_json, str) else {}
+    e = json.loads(ebit_json) if isinstance(ebit_json, str) else {}
+    i = json.loads(imp_json) if isinstance(imp_json, str) else {}
+    ks = [k for k in sorted(r) if k in e and r[k] > 0][-n:]
+    if len(ks) < 2:
+        return np.nan
+    return float(np.mean([(e[k] + max(i.get(k, 0.0), 0.0)) / r[k] for k in ks]))
+
+
+def _tax_3y(tax_json, pretax_json, n=3):
+    """Effective tax rate over the last n fiscal years: sum(tax)/sum(pretax) (v2)."""
+    t = json.loads(tax_json) if isinstance(tax_json, str) else {}
+    pt = json.loads(pretax_json) if isinstance(pretax_json, str) else {}
+    ks = [k for k in sorted(pt) if k in t][-n:]
+    if not ks:
+        return np.nan
+    den = sum(pt[k] for k in ks)
+    return sum(t[k] for k in ks) / den if den > 0 else np.nan
+
+
+# Refiners: Damodaran's closest group ("Oil/Gas Distribution") is pipelines,
+# whose capital intensity is ~6x a refiner's (audit: industry S2C 0.56 vs firm
+# 3.5). v2 uses the firm's own sales-to-capital for them.
+FIRM_S2C_TICKERS = {"MPC", "VLO", "PSX"}
+
+
 def prepare(s: pd.DataFrame) -> pd.DataFrame:
     s = s.copy()
     s["year"] = s.date.str[:4].astype(int)
@@ -143,6 +180,15 @@ def prepare(s: pd.DataFrame) -> pd.DataFrame:
     p["margin_hist"] = [_avg_margin(r, e) for r, e in zip(s.rev_hist, s.ebit_hist)]
     p["margin_hist"] = p.margin_hist + (p.rnd_adj + p.lease_debt * kd_lease) / p.revenue
     p["ind_margin"] = s.ind_pretax_margin_3y  # normalised (3 Jan files)
+    # v2: non-recurring impairments added back (TTM and history)
+    imp = s.impair.clip(lower=0).fillna(0.0) if "impair" in s else 0.0
+    p["margin_now_ximp"] = p.margin_now + imp / p.revenue
+    if "impair_hist" in s:
+        p["margin_hist_ximp"] = [_avg_margin_ximp(r, e, i) for r, e, i in
+                                 zip(s.rev_hist, s.ebit_hist, s.impair_hist)]
+        p["margin_hist_ximp"] = p.margin_hist_ximp + (p.rnd_adj + p.lease_debt * kd_lease) / p.revenue
+    else:
+        p["margin_hist_ximp"] = p.margin_hist
     p["ind_s2c"] = s.ind_sales_to_cap
     p["ind_beta_u"] = s.ind_unlev_beta
     p["ind_ev_sales"], p["ind_ev_ebitda"] = s.ind_ev_sales, s.ind_ev_ebitda
@@ -160,8 +206,18 @@ def prepare(s: pd.DataFrame) -> pd.DataFrame:
     eff = (s.tax / s.pretax).where(s.pretax > 0)
     p["t_eff"] = eff.clip(0, None).fillna(p.t_marg)
     p["t_eff"] = np.minimum(p.t_eff, p.t_marg)
+    # v2: 3-year effective rate, floored at 10% (a one-year tax benefit no
+    # longer sets the rate to zero) and capped at the marginal rate
+    if "tax_hist" in s:
+        t3 = pd.Series([_tax_3y(t, q) for t, q in zip(s.tax_hist, s.pretax_hist)], index=s.index)
+    else:
+        t3 = pd.Series(np.nan, index=s.index)
+    t3 = t3.fillna(eff)
+    p["t_eff3"] = np.minimum(t3.clip(0.10, None).fillna(p.t_marg), p.t_marg)
     # --- growth history
     p["g_hist"] = [_cagr(h) for h in s.rev_hist]
+    p["g_med"] = [_median_growth(h) for h in s.rev_hist]
+    p["firm_s2c_override"] = s.ticker.isin(FIRM_S2C_TICKERS)
     # --- returns for the predictive check
     p["ret_3y"], p["spy_ret_3y"] = s.ret_3y, s.spy_ret_3y
     p["ret_1y"], p["spy_ret_1y"] = s.ret_1y, s.spy_ret_1y
@@ -177,6 +233,7 @@ def prepare(s: pd.DataFrame) -> pd.DataFrame:
     p["wacc"] = E / (D + E) * p.ke + D / (D + E) * p.kd * (1 - p.t_marg)
     # ROIC now (after-tax, on book invested capital)
     p["roic_now"] = np.where(ic > 0, p.ebit * (1 - p.t_eff) / ic, np.nan)
+    p["roic_now_v2"] = np.where(ic > 0, p.margin_now_ximp * p.revenue * (1 - p.t_eff3) / ic, np.nan)
     return p
 
 
@@ -200,14 +257,37 @@ CONFIG_UNTUNED = dict(
 )
 
 
+# v2 = research + audit driven framework, fixed BEFORE it was run on any data
+# (see results/RESULTS_v2.md "pre-registration"). Every switch has an evidence
+# source that is not "it fitted the price better":
+CONFIG_V2 = dict(CONFIG_UNTUNED)
+CONFIG_V2.update(
+    g_mode="median_shrunk",  # growth = 0.43 x median annual growth + 0.57 x 3.4%
+    g_shrink_w=0.43,         #   (OLS of realised next-3y growth on history, TRAIN rows only;
+    g_base=0.034,            #    Chan-Karceski-Lakonishok: growth barely persists)
+    tax_src="3y",            # 3-yr effective tax rate (floor 10%)...
+    tax_conv=False,          # ...held to the terminal year (audit: realised rates 29%/20%)
+    add_impair=True,         # impairments are non-recurring: add back to EBIT
+    roic_k=0.5,              # terminal ROIC keeps half the current excess return
+                             #   (realised excess ROIC persists >10y: McKinsey, Mauboussin, audit)
+    s2c_floor=True,          # new capital must earn >= terminal cost of capital
+    fallback="ev_sales",     # DCF equity <= 0 for a going concern -> industry EV/Sales
+)
+
+
 def value(p: pd.DataFrame, cfg: dict) -> np.ndarray:
     n = len(p)
     rf = p.rf.values
     # ---------- revenue growth path
-    g_hist = np.nan_to_num(p.g_hist.values, nan=0.0)
-    g_hist = np.clip(g_hist, -cfg["g_cap"], cfg["g_cap"])
-    g_base = rf  # mature-economy default growth
-    g_high = cfg["g_weight"] * g_hist + (1 - cfg["g_weight"]) * g_base
+    if cfg.get("g_mode") == "median_shrunk":
+        gm = np.where(np.isnan(p.g_med.values), np.nan_to_num(p.g_hist.values, nan=0.0), p.g_med.values)
+        gm = np.clip(gm, -cfg["g_cap"], cfg["g_cap"])
+        g_high = cfg["g_shrink_w"] * gm + (1 - cfg["g_shrink_w"]) * cfg["g_base"]
+    else:
+        g_hist = np.nan_to_num(p.g_hist.values, nan=0.0)
+        g_hist = np.clip(g_hist, -cfg["g_cap"], cfg["g_cap"])
+        g_base = rf  # mature-economy default growth
+        g_high = cfg["g_weight"] * g_hist + (1 - cfg["g_weight"]) * g_base
     H = cfg["hg_years"]
     years = np.arange(1, 11)
     growth = np.zeros((n, 10))
@@ -220,8 +300,12 @@ def value(p: pd.DataFrame, cfg: dict) -> np.ndarray:
     rev = p.revenue.values[:, None] * np.cumprod(1 + growth, axis=1)
     rev11 = rev[:, -1] * (1 + rf)
     # ---------- margin path
-    m_now = p.margin_now.values
-    m_hist = np.where(np.isnan(p.margin_hist.values), m_now, p.margin_hist.values)
+    if cfg.get("add_impair"):
+        m_now = p.margin_now_ximp.values
+        m_hist = np.where(np.isnan(p.margin_hist_ximp.values), m_now, p.margin_hist_ximp.values)
+    else:
+        m_now = p.margin_now.values
+        m_hist = np.where(np.isnan(p.margin_hist.values), m_now, p.margin_hist.values)
     m_firm = (1 - cfg["m_hist"]) * m_now + cfg["m_hist"] * m_hist
     if cfg.get("cyc_norm"):
         cyc = p.cyclical.values
@@ -238,7 +322,8 @@ def value(p: pd.DataFrame, cfg: dict) -> np.ndarray:
         margins[:, i] = m_now * (1 - w) + m_target * w
     ebit = rev * margins
     # ---------- taxes: effective yrs 1-5, linear to marginal by yr 10
-    te, tm = p.t_eff.values, p.t_marg.values
+    te = p.t_eff3.values if cfg.get("tax_src") == "3y" else p.t_eff.values
+    tm = p.t_marg.values
     tax = np.zeros((n, 10))
     for i, t in enumerate(years):
         w = 0 if (t <= 5 or not cfg.get("tax_conv", True)) else (t - 5) / 5
@@ -256,6 +341,20 @@ def value(p: pd.DataFrame, cfg: dict) -> np.ndarray:
     else:  # blend
         f = np.where(np.isnan(p.firm_s2c.values), p.ind_s2c.values, p.firm_s2c.values)
         s2c = 0.5 * f + 0.5 * p.ind_s2c.values
+    if cfg.get("tax_src") == "3y":  # v2: refiners use their own capital intensity
+        f = np.where(np.isnan(p.firm_s2c.values), s2c, p.firm_s2c.values)
+        s2c = np.where(p.firm_s2c_override.values, f, s2c)
+    if cfg.get("term_wacc", "mature") == "mature":
+        wacc_T = rf + p.erp.values
+    else:
+        wacc_T = p.wacc.values
+    if cfg.get("s2c_floor"):
+        # consistency: marginal ROIC on new capital = margin x (1-t) x S2C must
+        # not fall below the terminal cost of capital (otherwise every dollar of
+        # extrapolated growth destroys value - the audit's 72 tail rows)
+        at_margin = m_target * (1 - te)
+        floor = np.where(at_margin > 0.005, wacc_T / np.maximum(at_margin, 1e-9), 0.0)
+        s2c = np.maximum(s2c, floor)
     s2c = np.clip(s2c, 0.2, 10.0)
     rev_next = np.concatenate([rev[:, 1:], rev11[:, None]], axis=1)
     rev_prev = np.concatenate([p.revenue.values[:, None], rev[:, :-1]], axis=1)
@@ -263,10 +362,6 @@ def value(p: pd.DataFrame, cfg: dict) -> np.ndarray:
     fcff = nopat - reinv
     # ---------- discount rates: initial yrs 1-5 -> terminal over 6-10
     wacc0 = p.wacc.values
-    if cfg.get("term_wacc", "mature") == "mature":
-        wacc_T = rf + p.erp.values  # Ginzu default terminal cost of capital
-    else:
-        wacc_T = p.wacc.values
     wacc = np.zeros((n, 10))
     for i, t in enumerate(years):
         w = 0 if t <= 5 else (t - 5) / 5
@@ -275,7 +370,8 @@ def value(p: pd.DataFrame, cfg: dict) -> np.ndarray:
     pv_fcff = (fcff * disc).sum(axis=1)
     # ---------- terminal value
     g = rf + cfg.get("g_add", 0.0)
-    roic_now = np.nan_to_num(p.roic_now.values, nan=0.0)
+    roic_src = p.roic_now_v2 if cfg.get("add_impair") else p.roic_now
+    roic_now = np.nan_to_num(roic_src.values, nan=0.0)
     roic_T = wacc_T + cfg["roic_k"] * np.maximum(roic_now - wacc_T, 0)
     t_term = tm if cfg.get("tax_conv", True) else te
     nopat11 = rev11 * margins[:, -1] * (1 - t_term)
@@ -293,6 +389,11 @@ def value(p: pd.DataFrame, cfg: dict) -> np.ndarray:
         ddm = div * (1 + g) / np.maximum(ke - g, 0.005)
         use = p.utility.values & np.isfinite(div) & (div > 0)
         equity = np.where(use, ddm, equity)
+    if cfg.get("fallback") == "ev_sales":
+        # a going concern whose DCF equity is <= 0 means the mechanical inputs
+        # are broken for that firm-year: fall back to relative valuation
+        rel = pricing_baseline(p, "ev_sales")
+        equity = np.where((equity <= 0) & (rel > 0), rel, equity)
     return equity
 
 

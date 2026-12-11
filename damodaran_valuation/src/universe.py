@@ -144,7 +144,10 @@ UNIVERSE = {
 # Valuation dates: 30 June each year. By then every calendar-year filer's
 # 10-K is public, so the "latest 10-K filed on or before the date" rule is
 # point-in-time. 3-year forward returns are measurable up to the 2023 date.
-VALUATION_DATES = [f"{y}-06-30" for y in range(2012, 2024)]
+VALUATION_DATES = [f"{y}-06-30" for y in range(2012, 2027)]
+# 2024-2026 were added after the error diagnostics (which looked at 2012-2023
+# rows only) and form the FRESH hold-out for the v2 framework.
+FRESH_YEARS = range(2024, 2027)
 
 # Train / test design (fixed before results):
 #   * Time split: dates 2012-2018 are TRAIN, 2019-2023 are TEST.
@@ -194,7 +197,14 @@ def damodaran_name(industry: str, data_year: int) -> str:
         return CROSSWALK_OLD.get(industry, industry)
     if data_year == 2014:
         return CROSSWALK_2014.get(industry, industry)
+    if data_year >= 2024:
+        # Damodaran dropped "Retail (Online)" from the Jan-2024 files onward and
+        # folded those firms into the general retail groupings.
+        return CROSSWALK_2024.get(industry, industry)
     return industry
+
+
+CROSSWALK_2024 = {"Retail (Online)": "Retail (General)"}
 
 
 # Framework rule (Damodaran): a captive finance arm is a financial-services
